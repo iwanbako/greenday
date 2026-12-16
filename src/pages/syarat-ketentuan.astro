@@ -53,22 +53,15 @@ const jsonLdSchema = {
   title={pageTitle}
   description={pageDescription}
   canonical={pageUrl}
-  lang="id"
 >
   <!-- ================= SEO HEAD ================= -->
   <Fragment slot="head">
-    <link rel="alternate" hreflang="id" href={`${siteUrl}/syarat-ketentuan/`} />
-    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/syarat-ketentuan/`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/syarat-ketentuan/`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/syarat-ketentuan/`} />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:locale:alternate" content="en_US" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
   </Fragment>
 
@@ -195,4 +188,4 @@ const jsonLdSchema = {
     </div>
   </section>
 </Layout>
-```[cite: 6, 9]
+```[cite: 6]

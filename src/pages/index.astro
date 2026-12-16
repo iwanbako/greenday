@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import gabunganLocations from '../data/gabungan1.json';
 
 // Import Seluruh 64 Gambar Produk
 import Asparagus_7 from '../assets/products/Asparagus_7.jpg';
@@ -68,7 +69,6 @@ import Tomat_10 from '../assets/products/Tomat_10.jpg';
 import Ubi_Cilembu_4 from '../assets/products/Ubi_Cilembu_4.jpg';
 import Wortel_10 from '../assets/products/Wortel_10.jpg';
 
-// Master Data Company Info
 const companyData = {
   name: "CV Green Fresh Cipanas",
   npwp: "93.038.709.7-406.000",
@@ -84,27 +84,28 @@ const companyData = {
   }
 };
 
-// Master Data 64 Produk
+const ALL_CATEGORY = "Semua";
+
 const products = [
   { name: 'Asparagus', category: 'Sayuran Premium', image: Asparagus_7 },
   { name: 'Bawang Bombay', category: 'Bumbu & Rempah', image: Bawang_Bombay_9 },
   { name: 'Bawang Daun', category: 'Bumbu & Rempah', image: Bawang_Daun_3 },
   { name: 'Bawang Merah', category: 'Bumbu & Rempah', image: Bawang_Merah_4 },
   { name: 'Bawang Putih', category: 'Bumbu & Rempah', image: Bawang_Putih_10 },
-  { name: 'Bayam Hijau', category: 'Sayuran Hijau', image: Bayam_Hijau_6 },
-  { name: 'Bengkuang', category: 'Umbi-Umbian', image: Bengkuang_8 },
-  { name: 'Buah Bit', category: 'Umbi-Umbian', image: Bit_1 },
-  { name: 'Brokoli', category: 'Sayuran Hijau', image: Brokoli_2 },
-  { name: 'Buncis', category: 'Kacang-Kacangan', image: Buncis_2 },
-  { name: 'Bunga Kol', category: 'Sayuran Hijau', image: Bunga_Kol_3 },
+  { name: 'Bayam Hijau', category: 'Sayuran Daun', image: Bayam_Hijau_6 },
+  { name: 'Bengkuang', category: 'Umbi & Akar', image: Bengkuang_8 },
+  { name: 'Bit', category: 'Umbi & Akar', image: Bit_1 },
+  { name: 'Brokoli', category: 'Sayuran Daun', image: Brokoli_2 },
+  { name: 'Buncis', category: 'Kacang & Polong', image: Buncis_2 },
+  { name: 'Bunga Kol', category: 'Sayuran Daun', image: Bunga_Kol_3 },
   { name: 'Cabai Hijau', category: 'Bumbu & Rempah', image: Cabai_Hijau_5 },
   { name: 'Cabai Merah', category: 'Bumbu & Rempah', image: Cabai_Merah_4 },
-  { name: 'Daun Kelor', category: 'Sayuran Hijau', image: Daun_Kelor_10 },
+  { name: 'Daun Kelor', category: 'Sayuran Daun', image: Daun_Kelor_10 },
   { name: 'Daun Ketumbar', category: 'Bumbu & Rempah', image: Daun_Ketumbar_1 },
-  { name: 'Daun Pepaya', category: 'Sayuran Hijau', image: Daun_Pepaya_5 },
-  { name: 'Daun Singkong', category: 'Sayuran Hijau', image: Daun_Singkong_5 },
-  { name: 'Jagung Manis', category: 'Biji & Kacang', image: Jagung_1 },
-  { name: 'Jahe Segar', category: 'Bumbu & Rempah', image: Jahe_1 },
+  { name: 'Daun Pepaya', category: 'Sayuran Daun', image: Daun_Pepaya_5 },
+  { name: 'Daun Singkong', category: 'Sayuran Daun', image: Daun_Singkong_5 },
+  { name: 'Jagung', category: 'Biji & Kacang', image: Jagung_1 },
+  { name: 'Jahe', category: 'Bumbu & Rempah', image: Jahe_1 },
   { name: 'Jamur Enoki 3', category: 'Jamur', image: Jamur_Enoki_3 },
   { name: 'Jamur Enoki 6', category: 'Jamur', image: Jamur_Enoki_6 },
   { name: 'Jamur Kancing 5', category: 'Jamur', image: Jamur_Kancing_5 },
@@ -114,107 +115,160 @@ const products = [
   { name: 'Jamur Shiitake', category: 'Jamur', image: Jamur_Shiitake_3 },
   { name: 'Jamur Tiram', category: 'Jamur', image: Jamur_Tiram_7 },
   { name: 'Jantung Pisang', category: 'Sayuran Tradisional', image: Jantung_Pisang_9 },
-  { name: 'Kacang Hijau', category: 'Kacang-Kacangan', image: Kacang_Hijau_8 },
-  { name: 'Kacang Kapri', category: 'Kacang-Kacangan', image: Kacang_Kapri_2 },
-  { name: 'Kacang Panjang', category: 'Kacang-Kacangan', image: Kacang_Panjang_10 },
-  { name: 'Kacang Tanah 1', category: 'Kacang-Kacangan', image: Kacang_Tanah_1 },
-  { name: 'Kacang Tanah 2', category: 'Kacang-Kacangan', image: Kacang_Tanah_2 },
-  { name: 'Kale Fresh', category: 'Sayuran Premium', image: Kale_1 },
-  { name: 'Kangkung', category: 'Sayuran Hijau', image: Kangkung_2 },
+  { name: 'Kacang Hijau', category: 'Kacang & Polong', image: Kacang_Hijau_8 },
+  { name: 'Kacang Kapri', category: 'Kacang & Polong', image: Kacang_Kapri_2 },
+  { name: 'Kacang Panjang', category: 'Kacang & Polong', image: Kacang_Panjang_10 },
+  { name: 'Kacang Tanah 1', category: 'Kacang & Polong', image: Kacang_Tanah_1 },
+  { name: 'Kacang Tanah 2', category: 'Kacang & Polong', image: Kacang_Tanah_2 },
+  { name: 'Kale', category: 'Sayuran Premium', image: Kale_1 },
+  { name: 'Kangkung', category: 'Sayuran Daun', image: Kangkung_2 },
   { name: 'Kecombrang', category: 'Bumbu & Rempah', image: Kecombrang_9 },
   { name: 'Kemangi', category: 'Bumbu & Rempah', image: Kemangi_8 },
-  { name: 'Kentang Dieng', category: 'Umbi-Umbian', image: Kentang_2 },
+  { name: 'Kentang', category: 'Umbi & Akar', image: Kentang_2 },
   { name: 'Labu Madu 3', category: 'Labu & Timun', image: Labu_Madu_3 },
   { name: 'Labu Madu 5', category: 'Labu & Timun', image: Labu_Madu_5 },
   { name: 'Labu Siam', category: 'Labu & Timun', image: Labu_Siam_4 },
-  { name: 'Lobak Putih', category: 'Umbi-Umbian', image: Lobak_9 },
+  { name: 'Lobak', category: 'Umbi & Akar', image: Lobak_9 },
   { name: 'Melinjo', category: 'Sayuran Tradisional', image: Melinjo_1 },
-  { name: 'Okra Hijau', category: 'Sayuran Premium', image: Okra_1 },
-  { name: 'Pakcoy Fresh', category: 'Sayuran Hijau', image: Pakcoy_10 },
+  { name: 'Okra', category: 'Sayuran Premium', image: Okra_1 },
+  { name: 'Pakcoy', category: 'Sayuran Daun', image: Pakcoy_10 },
   { name: 'Paprika Hijau', category: 'Sayuran Premium', image: Paprika_2 },
   { name: 'Paprika Merah', category: 'Sayuran Premium', image: Paprika_6 },
   { name: 'Pare 1', category: 'Sayuran Tradisional', image: Pare_1 },
   { name: 'Pare 7', category: 'Sayuran Tradisional', image: Pare_7 },
-  { name: 'Petai Segar', category: 'Bumbu & Rempah', image: Petai_1 },
-  { name: 'Rebung Bambu', category: 'Sayuran Tradisional', image: Rebung_6 },
-  { name: 'Sawi Caisim', category: 'Sayuran Hijau', image: Sawi_Caisim_7 },
-  { name: 'Sawi Putih', category: 'Sayuran Hijau', image: Sawi_Putih_4 },
-  { name: 'Selada Keriting', category: 'Sayuran Hijau', image: Selada_3 },
+  { name: 'Petai', category: 'Bumbu & Rempah', image: Petai_1 },
+  { name: 'Rebung', category: 'Sayuran Tradisional', image: Rebung_6 },
+  { name: 'Sawi Caisim', category: 'Sayuran Daun', image: Sawi_Caisim_7 },
+  { name: 'Sawi Putih', category: 'Sayuran Daun', image: Sawi_Putih_4 },
+  { name: 'Selada', category: 'Sayuran Daun', image: Selada_3 },
   { name: 'Seledri', category: 'Bumbu & Rempah', image: Seledri_5 },
-  { name: 'Serai Wangi', category: 'Bumbu & Rempah', image: Serai_10 },
-  { name: 'Singkong', category: 'Umbi-Umbian', image: Singkong_8 },
-  { name: 'Talas Bogor', category: 'Umbi-Umbian', image: Talas_2 },
-  { name: 'Terung Belanda', category: 'Buah & Sayur', image: Terung_Belanda_6 },
-  { name: 'Terung Ungu', category: 'Buah & Sayur', image: Terung_Ungu_1 },
-  { name: 'Timun Segar', category: 'Labu & Timun', image: Timun_1 },
-  { name: 'Tomat Merah', category: 'Buah & Sayur', image: Tomat_10 },
-  { name: 'Ubi Cilembu', category: 'Umbi-Umbian', image: Ubi_Cilembu_4 },
-  { name: 'Wortel Manis', category: 'Umbi-Umbian', image: Wortel_10 }
+  { name: 'Serai', category: 'Bumbu & Rempah', image: Serai_10 },
+  { name: 'Singkong', category: 'Umbi & Akar', image: Singkong_8 },
+  { name: 'Talas', category: 'Umbi & Akar', image: Talas_2 },
+  { name: 'Terung Belanda', category: 'Sayuran Buah', image: Terung_Belanda_6 },
+  { name: 'Terung Ungu', category: 'Sayuran Buah', image: Terung_Ungu_1 },
+  { name: 'Timun', category: 'Labu & Timun', image: Timun_1 },
+  { name: 'Tomat Merah', category: 'Sayuran Buah', image: Tomat_10 },
+  { name: 'Ubi Cilembu', category: 'Umbi & Akar', image: Ubi_Cilembu_4 },
+  { name: 'Wortel', category: 'Umbi & Akar', image: Wortel_10 }
 ];
 
-const categories = ['Semua', ...new Set(products.map(p => p.category))];
+const categories = [ALL_CATEGORY, ...new Set(products.map(p => p.category))];
+
+const keunggulanB2B = [
+  {
+    code: "01",
+    title: "Sortir Grade A Langsung",
+    desc: "Komoditas diseleksi sejak dari kebun Pacet–Cipanas untuk menjaga kesegaran dan ukuran seragam.",
+    cardClass: "bg-emerald-50/50 border-emerald-100",
+    badgeClass: "bg-emerald-600 text-white"
+  },
+  {
+    code: "02",
+    title: "Skema TOP 7 Hari",
+    desc: "Dukungan tempo pembayaran 7 hari bagi mitra B2B terverifikasi seperti hotel, restoran, dan katering.",
+    cardClass: "bg-teal-50/50 border-teal-100",
+    badgeClass: "bg-teal-600 text-white"
+  },
+  {
+    code: "03",
+    title: "Garansi Retur 100%",
+    desc: "Klaim barang tidak sesuai standar dapat diajukan maksimal 24 jam setelah serah terima dengan bukti foto.",
+    cardClass: "bg-amber-50/50 border-amber-100",
+    badgeClass: "bg-amber-600 text-white"
+  },
+  {
+    code: "04",
+    title: "Jangkauan Regional Luas",
+    desc: "Melayani pengiriman terjadwal ke berbagai kota dan kawasan industri dengan minimal order Rp 1.500.000.",
+    cardClass: "bg-slate-50 border-slate-200",
+    badgeClass: "bg-slate-800 text-white"
+  }
+];
 
 const faqs = [
   {
-    q: "Berapa minimal order transaksi di CV Green Fresh Cipanas?",
-    a: "Minimal pemesanan (Minimum Order Value / MOV) untuk pasokan B2B adalah **Rp 1.500.000,-** per satu kali jadwal pengiriman."
+    q: "Berapa minimal order di CV Green Fresh Cipanas?",
+    a: "Minimal Order Value (MOV) untuk suplai B2B adalah **Rp 1.500.000,-** per jadwal pengiriman."
   },
   {
-    q: "Bagaimana mekanisme syarat termin pembayaran 7 hari (TOP 7 Days)?",
-    a: "Termin pembayaran **7 Hari (TOP 7 Days)** berlaku khusus mitra bisnis terdaftar (Hotel, Restoran, Supermarket, Katering) yang telah melewati verifikasi dokumen legalitas B2B."
+    q: "Bagaimana skema pembayaran TOP 7 Hari?",
+    a: "**Term of Payment (TOP) 7 Hari** berlaku bagi mitra usaha terverifikasi (Hotel, Restoran, Supermarket, Katering) yang telah menyelesaikan verifikasi dokumen legalitas B2B."
   },
   {
-    q: "Ke manakah pembayaran transfer tagihan resmi dikirimkan?",
-    a: "Pembayaran transfer resmi dikirimkan ke **Bank BCA KCP Cipanas**, No. Rekening **1978400999** a/n **Green Fresh Cipanas**."
+    q: "Ke mana transfer pembayaran invoice resmi dilakukan?",
+    a: "Transfer resmi ditujukan ke **Bank BCA KCP Cipanas**, No. Rekening **1978400999**, atas nama **Green Fresh Cipanas**."
   },
   {
-    q: "Apakah komoditas yang dikirim dijamin segar?",
-    a: "Tentu. Seluruh sayuran dipanen langsung dari kebun Kayumanis & Puncak pada hari pengiriman serta melewati Quality Control (QC) Grade A."
+    q: "Apakah sayuran yang dikirim terjamin kesegarannya?",
+    a: "Ya. Seluruh sayuran dipanen langsung dari kebun di Kayumanis & Puncak pada hari pengiriman dan melewati sortir Grade A Quality Control (QC)."
   },
   {
-    q: "Bagaimana jika ada produk yang rusak saat diterima?",
-    a: "CV Green Fresh Cipanas memberikan **Garansi Retur 100%**. Pengajuan klaim dapat disertai foto kondisi produk dan diinfokan maksimal 24 jam setelah penerimaan barang."
+    q: "Bagaimana jika ada barang rusak atau tidak sesuai standar saat tiba?",
+    a: "CV Green Fresh Cipanas memberikan **Garansi Retur 100%**. Klaim dapat diajukan beserta foto kondisi barang maksimal 24 jam setelah barang diterima."
   }
 ];
 
-// Data Testimoni Mitra B2B / Horeca
 const testimonials = [
   {
-    name: "Bpk. Hendra Wijaya",
-    role: "Purchasing Manager Hotel di Puncak",
+    name: "Bapak Hendra Wijaya",
+    role: "Purchasing Manager di Hotel kawasan Puncak",
     initial: "HW",
-    text: "Pasokan sayuran Grade A dari CV Green Fresh Cipanas selalu konsisten tepat waktu. Kualitas cabai, tomat, dan sayuran daunnya sangat segar, sangat membantu operasional dapur hotel kami setiap hari."
+    text: "Suplai sayur Grade A dari CV Green Fresh Cipanas selalu tepat waktu. Cabai, tomat, dan sayuran daun segar selalu datang dalam kondisi prima untuk kebutuhan dapur hotel harian."
   },
   {
     name: "Chef Deni Setiawan",
-    role: "Head Chef Restoran Sunda & Seafood",
+    role: "Head Chef di Restoran Sunda & Seafood",
     initial: "DS",
-    text: "Urusan bahan baku segar kualitas premium kini tidak pusing lagi. Harga kompetitif, pengiriman pagi hari, dan komoditas dipetik langsung dari kebun lokal Cipanas. Sangat recommended!"
+    text: "Belanja bahan segar jadi jauh lebih praktis. Harga bersaing, kirim pagi hari, dan langsung dari petani Cipanas. Sangat direkomendasikan!"
   },
   {
     name: "Ibu Siska Melina",
-    role: "Owner Catering & Wedding Organizer",
+    role: "Owner Katering & Wedding Organizer",
     initial: "SM",
-    text: "Layanan B2B-nya profesional banget. Sangat terbantu dengan garansi retur jika ada produk yang kurang pas. TOP 7 Days-nya juga mempermudah manajemen cash flow usaha katering kami."
+    text: "Pelayanan B2B-nya sangat profesional. Adanya garansi retur bikin kami tenang, dan TOP 7 Hari sangat membantu menjaga perputaran kas usaha katering kami."
   },
   {
-    name: "Bpk. Ridwan Kamil",
-    role: "Manajer Operasional Rumah Sakit",
+    name: "Bapak Ridwan Kamil",
+    role: "Manajer Operasional di Rumah Sakit",
     initial: "RK",
-    text: "Standar kebersihan dan kesegaran sayuran untuk kebutuhan gizi pasien selalu terjaga dengan baik. CV Green Fresh benar-data mitra supplier yang dapat diandalkan jangka panjang."
+    text: "Standar higienitas dan kesegaran sayur untuk menu gizi pasien selalu terjaga. CV Green Fresh adalah partner supplier jangka panjang yang dapat diandalkan."
   }
 ];
+
+const cleanLocations = Array.from(
+  new Set(
+    gabunganLocations
+      .map((item) => item.lokasi?.replace(/^[-\s]+/, '').trim())
+      .filter((loc): loc is string => Boolean(loc))
+      .map((loc) =>
+        loc
+          .split(/\s+/)
+          .map((word) =>
+            word === word.toUpperCase() && word.length > 1
+              ? word
+              : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+          )
+          .join(' ')
+      )
+  )
+);
+
+const areaServedSchema = cleanLocations.map((name) => ({
+  "@type": "Place",
+  "name": name
+}));
 
 // ====================== SEO CONFIG ======================
 const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/`;
 const formattedPhone = `+${companyData.waNumber.replace(/\D/g, "")}`;
 
-const pageTitle = "CV Green Fresh Cipanas — Supplier Sayuran dan Buah & Hasil Tani Premium";
-const pageDescription = "Supplier & distributor sayuran segar, jamur, umbi-umbian, dan bumbu rempah Grade A langsung dari kebun Cipanas & Puncak untuk hotel, restoran, rumah sakit, supermarket, dan katering pabrik. Minimal order Rp 1.500.000, termin 7 hari, armada harian.";
+const pageTitle = "CV Green Fresh Cipanas | Supplier Sayuran Segar (jakarta,bekasi,depok,bogor,tangerang,bandung)";
+const pageDescription = "Supplier sayuran segar Grade A dan distributor hasil bumi dari kebun Cipanas & Puncak untuk hotel, restoran, rumah sakit, supermarket, dan katering industri. Minimal order Rp 1.500.000, TOP 7 hari, armada rutin.";
 
 const buildProductDescription = (p: { name: string; category: string }) =>
-  `${p.name} Grade A kategori ${p.category} dari CV Green Fresh Cipanas, supplier sayuran segar & hasil tani premium. Dipanen langsung dari kebun dataran tinggi Cipanas–Puncak, melewati QC ketat, cocok untuk hotel, restoran, rumah sakit, supermarket, dan katering pabrik.`;
+  `${p.name} Grade A kategori ${p.category} dari CV Green Fresh Cipanas, supplier sayuran segar dan distributor hasil bumi. Dipanen langsung dari kebun dataran tinggi Cipanas–Puncak dengan QC ketat untuk hotel, restoran, rumah sakit, supermarket, dan katering industri.`;
 
 const jsonLdSchema = {
   "@context": "https://schema.org",
@@ -252,7 +306,7 @@ const jsonLdSchema = {
       "@id": `${siteUrl}/#website`,
       "url": siteUrl,
       "name": "CV Green Fresh Cipanas",
-      "inLanguage": "id-ID",
+      "inLanguage": "id",
       "publisher": { "@id": `${siteUrl}/#organization` },
       "potentialAction": {
         "@type": "SearchAction",
@@ -272,8 +326,8 @@ const jsonLdSchema = {
       "taxID": companyData.npwp,
       "priceRange": "Rp",
       "currenciesAccepted": "IDR",
-      "paymentAccepted": "Cash, Transfer Bank, Termin 7 Hari (TOP)",
-      "description": "Supplier pasokan sayur segar, jamur, umbi-umbian, dan bumbu rempah berkualitas langsung dari petani lokal Cipanas & Puncak.",
+      "paymentAccepted": "Tunai, Transfer Bank, Term of Payment 7 Hari (TOP)",
+      "description": "Supplier sayuran segar, jamur, umbi-umbian, dan bumbu dapur langsung dari petani lokal di Cipanas & Puncak.",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani",
@@ -295,18 +349,15 @@ const jsonLdSchema = {
           "closes": "17:00"
         }
       ],
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Jawa Barat" },
-        { "@type": "Country", "name": "Indonesia" }
-      ],
+      "areaServed": areaServedSchema,
       "parentOrganization": { "@id": `${siteUrl}/#organization` },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Katalog Sayuran Segar & Hasil Tani",
+        "name": "Katalog Sayuran Segar & Hasil Bumi",
         "numberOfItems": products.length,
         "itemListElement": products.map((p) => ({
           "@type": "Offer",
-          "url": siteUrl,
+          "url": pageUrl,
           "priceCurrency": "IDR",
           "price": "0",
           "priceValidUntil": "2030-12-31",
@@ -355,7 +406,7 @@ const jsonLdSchema = {
             "merchantReturnDays": 1,
             "returnMethod": "https://schema.org/ReturnByMail",
             "returnFees": "https://schema.org/FreeReturn",
-            "description": "Garansi retur 100% untuk produk tidak segar, klaim maksimal 24 jam setelah penerimaan."
+            "description": "Garansi retur 100% untuk produk tidak segar; klaim diterima maksimal 24 jam setelah pengiriman."
           },
           "itemOffered": {
             "@type": "Product",
@@ -386,11 +437,11 @@ const jsonLdSchema = {
                 "bestRating": "5",
                 "worstRating": "1"
               },
-              "reviewBody": `Kualitas ${p.name} dari CV Green Fresh sangat konsisten, segar, dan selalu tepat waktu untuk kebutuhan operasional harian.`
+              "reviewBody": `Kualitas ${p.name} dari CV Green Fresh selalu segar dan dikirim tepat waktu untuk operasional harian.`
             },
             "offers": {
               "@type": "Offer",
-              "url": siteUrl,
+              "url": pageUrl,
               "priceCurrency": "IDR",
               "price": "0",
               "priceValidUntil": "2030-12-31",
@@ -439,7 +490,7 @@ const jsonLdSchema = {
                 "merchantReturnDays": 1,
                 "returnMethod": "https://schema.org/ReturnByMail",
                 "returnFees": "https://schema.org/FreeReturn",
-                "description": "Garansi retur 100% untuk produk tidak segar, klaim maksimal 24 jam setelah penerimaan."
+                "description": "Garansi retur 100% untuk produk tidak segar; klaim diterima maksimal 24 jam setelah pengiriman."
               }
             }
           }
@@ -452,7 +503,7 @@ const jsonLdSchema = {
       "url": pageUrl,
       "name": pageTitle,
       "description": pageDescription,
-      "inLanguage": "id-ID",
+      "inLanguage": "id",
       "isPartOf": { "@id": `${siteUrl}/#website` },
       "about": { "@id": `${siteUrl}/#store` },
       "primaryImageOfPage": { "@type": "ImageObject", "url": `${siteUrl}/og-image.jpg` },
@@ -464,10 +515,10 @@ const jsonLdSchema = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": siteUrl },
-        { "@type": "ListItem", "position": 2, "name": "Katalog Produk", "item": `${siteUrl}/#katalog` },
-        { "@type": "ListItem", "position": 3, "name": "Tentang Kami", "item": `${siteUrl}/#tentang-kami` },
-        { "@type": "ListItem", "position": 4, "name": "FAQ", "item": `${siteUrl}/#faq` }
+        { "@type": "ListItem", "position": 1, "name": "Beranda", "item": pageUrl },
+        { "@type": "ListItem", "position": 2, "name": "Katalog Produk", "item": `${pageUrl}#katalog` },
+        { "@type": "ListItem", "position": 3, "name": "Tentang Kami", "item": `${pageUrl}#tentang-kami` },
+        { "@type": "ListItem", "position": 4, "name": "FAQ", "item": `${pageUrl}#faq` }
       ]
     },
     {
@@ -485,13 +536,13 @@ const jsonLdSchema = {
     {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
-      "name": "Pasokan Sayuran Segar B2B",
-      "serviceType": "Supplier Sayuran & Hasil Tani B2B",
+      "name": "Suplai Sayuran Segar B2B",
+      "serviceType": "Supplier Sayuran Segar B2B & Distributor Hasil Bumi",
       "provider": { "@id": `${siteUrl}/#store` },
-      "areaServed": { "@type": "AdministrativeArea", "name": "Jawa Barat" },
+      "areaServed": areaServedSchema,
       "audience": {
         "@type": "BusinessAudience",
-        "audienceType": "Hotel, Restoran, Rumah Sakit, Supermarket, Katering Pabrik"
+        "audienceType": "Hotel, Restoran, Rumah Sakit, Supermarket, Katering Industri"
       }
     }
   ]
@@ -521,21 +572,16 @@ const jsonLdSchema = {
     <meta name="distribution" content="global" />
     <meta name="revisit-after" content="7 days" />
 
-    <meta name="keywords" content="supplier sayuran, distributor sayur segar, supplier sayur cipanas, supplier sayur puncak, supplier jamur, supplier umbi-umbian, supplier bumbu dapur, supplier sayur hotel, supplier sayur restoran, supplier sayur rumah sakit, supplier sayur pabrik, sayur grade A, sayuran B2B, CV Green Fresh Cipanas" />
+    <meta name="keywords" content="supplier sayuran, distributor sayuran segar, supplier sayuran cipanas, supplier sayuran puncak, supplier jamur, supplier umbi, supplier bumbu dapur, supplier sayur hotel, supplier sayur restoran, supplier sayur rumah sakit, supplier sayur katering, sayuran grade A, sayuran B2B, CV Green Fresh Cipanas" />
 
     <meta name="geo.region" content="ID-JB" />
     <meta name="geo.placename" content="Pacet, Cianjur, Jawa Barat" />
     <meta name="geo.position" content="-6.7444817;107.0236364" />
     <meta name="ICBM" content="-6.7444817, 107.0236364" />
     <meta name="DC.title" content={pageTitle} />
-    <meta name="DC.subject" content="Supplier Sayuran, Distributor Sayur Segar, B2B" />
+    <meta name="DC.subject" content="Supplier Sayuran Segar, Distributor Hasil Bumi Grosir, B2B" />
     <meta name="DC.coverage" content="Jawa Barat, Indonesia" />
     <meta name="DC.language" content="id" />
-
-    <link rel="alternate" hreflang="id" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CV Green Fresh Cipanas" />
@@ -543,18 +589,16 @@ const jsonLdSchema = {
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CV Green Fresh Cipanas — Supplier Sayur Mayur & Hasil Tani Premium" />
+    <meta property="og:image:alt" content="CV Green Fresh Cipanas — Supplier Sayuran Segar & Hasil Bumi" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
-    <meta name="twitter:image:alt" content="CV Green Fresh Cipanas — Supplier Sayur Mayur Premium" />
+    <meta name="twitter:image:alt" content="CV Green Fresh Cipanas — Supplier Sayuran Segar" />
 
     <link rel="preconnect" href="https://www.google.com" />
     <link rel="preconnect" href="https://wa.me" />
@@ -586,7 +630,7 @@ const jsonLdSchema = {
 
       <div class="inline-block">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] md:text-sm font-semibold mb-4 backdrop-blur-md shadow-lg">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Min. Order 1.5 Juta • Termin TOP 7 Hari
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Min. Order Rp 1.500.000 • Skema TOP 7 Hari
         </span>
       </div>
 
@@ -595,7 +639,7 @@ const jsonLdSchema = {
       </h1>
 
       <p class="mt-3 text-xs sm:text-2xl text-emerald-100/80 max-w-3xl mx-auto font-light leading-relaxed">
-        Pemasok Utama Sayur Mayur & Hasil Tani Cipanas. Garansi segar Grade A dengan <span class="font-semibold text-emerald-300">Termin B2B 7 Hari</span>.
+        Supplier Utama Sayuran Segar & Hasil Bumi di Cipanas. Kesegaran Grade A terjamin dengan <span class="font-semibold text-emerald-300">Pembayaran B2B TOP 7 Hari</span>.
       </p>
 
       <div class="mt-6 md:mt-10 flex flex-row gap-3 justify-center items-center max-w-md mx-auto">
@@ -624,8 +668,8 @@ const jsonLdSchema = {
           <div class="text-[10px] md:text-xs font-semibold text-emerald-100/70 uppercase tracking-wider mt-1">Minimal Order (MOV)</div>
         </div>
         <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-center hover:bg-white/15 transition-all duration-300 group">
-          <div class="text-emerald-300 font-extrabold text-base md:text-2xl group-hover:scale-105 transition-transform">7 Hari TOP</div>
-          <div class="text-[10px] md:text-xs font-semibold text-emerald-100/70 uppercase tracking-wider mt-1">Termin Pembayaran</div>
+          <div class="text-emerald-300 font-extrabold text-base md:text-2xl group-hover:scale-105 transition-transform">TOP 7 Hari</div>
+          <div class="text-[10px] md:text-xs font-semibold text-emerald-100/70 uppercase tracking-wider mt-1">Tempo Pembayaran</div>
         </div>
         <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 text-center hover:bg-white/15 transition-all duration-300 group">
           <div class="text-emerald-300 font-extrabold text-base md:text-2xl group-hover:scale-105 transition-transform">Bank BCA</div>
@@ -648,23 +692,23 @@ const jsonLdSchema = {
             <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Profil Perusahaan</span>
             <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Tentang CV Green Fresh Cipanas</h2>
           </div>
-          
+
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-            <strong>CV Green Fresh Cipanas</strong> adalah perusahaan penyedia dan distributor komoditas pertanian, sayur mayur segar, jamur, umbi-umbian, serta bumbu rempah berkualitas tinggi yang berbasis di Pacet, Cianjur, Jawa Barat.
+            <strong>CV Green Fresh Cipanas</strong> adalah perusahaan pemasok dan distributor komoditas pertanian, sayuran segar, jamur, umbi-umbian, serta bumbu dapur yang berbasis di Pacet, Cianjur, Jawa Barat.
           </p>
 
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-            Berada langsung di kawasan dataran tinggi Cipanas & Puncak, kami bermitra erat dengan para petani lokal terpercaya untuk memastikan setiap komoditas dipanen dalam kondisi optimal, melewati proses penyortiran <em>Quality Control (QC) Grade A</em>, dan siap disalurkan secara konsisten ke mitra bisnis kami.
+            Berlokasi langsung di kawasan dataran tinggi Cipanas & Puncak, kami bekerja sama erat dengan petani lokal terpercaya agar setiap komoditas dipanen dalam kondisi segar, melewati sortir <em>Grade A Quality Control (QC)</em>, dan tiba tepat waktu ke mitra usaha.
           </p>
 
           <div class="pt-2 grid grid-cols-2 gap-4 border-t border-emerald-200/60">
             <div class="p-3 bg-white rounded-2xl border border-emerald-100 shadow-sm">
               <p class="text-2xl md:text-3xl font-extrabold text-emerald-600">60+</p>
-              <p class="text-xs text-slate-500 font-medium">Varietas Komoditas Ready</p>
+              <p class="text-xs text-slate-500 font-medium">Varian Produk Tersedia</p>
             </div>
             <div class="p-3 bg-white rounded-2xl border border-emerald-100 shadow-sm">
               <p class="text-2xl md:text-3xl font-extrabold text-emerald-600">Grade A</p>
-              <p class="text-xs text-slate-500 font-medium">Standar Penyortiran Segar</p>
+              <p class="text-xs text-slate-500 font-medium">Standar Sortir Kesegaran</p>
             </div>
           </div>
         </div>
@@ -676,7 +720,7 @@ const jsonLdSchema = {
               <h3 class="text-lg font-extrabold text-slate-900">Visi Kami</h3>
             </div>
             <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
-              Menjadi mitra utama supplier hasil tani dan sayuran terdepan di Indonesia yang terpercaya dalam mutu kesegaran, kontinuitas pasokan, serta profesionalisme layanan B2B.
+              Menjadi mitra pemasok hasil bumi dan sayuran segar terdepan di Indonesia yang dipercaya berkat kualitas kesegaran, kesinambungan pasokan, dan profesionalitas layanan B2B.
             </p>
           </div>
 
@@ -688,15 +732,15 @@ const jsonLdSchema = {
             <ul class="space-y-2 text-slate-700 text-xs md:text-sm leading-relaxed">
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
-                <span>Menjamin distribusi produk pertanian segar berkualitas Grade A langsung dari petani lokal Cipanas & Puncak.</span>
+                <span>Menjaga distribusi hasil bumi segar Grade A secara berkelanjutan langsung dari petani lokal Cipanas & Puncak.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
-                <span>Memberikan kepastian jadwal pengiriman yang konsisten dan efisien untuk mendukung kelancaran operasional mitra hotel, restoran, dan supermarket.</span>
+                <span>Menyediakan jadwal pengiriman yang andal dan efisien untuk mendukung kelancaran operasional hotel, restoran, dan supermarket.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
-                <span>Membangun kerjasama jangka panjang yang saling menguntungkan dengan fleksibilitas sistem pembayaran B2B (TOP 7 Hari).</span>
+                <span>Membangun kemitraan jangka panjang yang saling menguntungkan dengan skema pembayaran B2B fleksibel (TOP 7 Hari).</span>
               </li>
             </ul>
           </div>
@@ -705,11 +749,34 @@ const jsonLdSchema = {
     </div>
   </section>
 
+  <!-- KEUNGGULAN & STANDAR OPERASIONAL B2B -->
+  <section id="keunggulan-b2b" class="py-12 md:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Standar Layanan</span>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Keunggulan Suplai untuk Mitra Usaha</h2>
+        <p class="text-slate-600 text-xs md:text-sm mt-2">Sistem pasokan harian yang dirancang untuk menjaga kontinuitas dapur komersial dan kelancaran kas usaha.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {keunggulanB2B.map((item) => (
+          <div class={`p-6 rounded-2xl border shadow-sm space-y-2 ${item.cardClass}`}>
+            <div class={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm ${item.badgeClass}`}>
+              {item.code}
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">{item.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- KATALOG PRODUK -->
   <section id="katalog" class="py-12 md:py-24 bg-gradient-to-b from-white via-amber-50/30 to-slate-50 pb-28 md:pb-24 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-6 md:mb-10">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs tracking-wider uppercase mb-2">Katalog Komoditas</span>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs tracking-wider uppercase mb-2">Katalog Hasil Bumi</span>
         <h2 class="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">Daftar Produk Segar Ready</h2>
       </div>
 
@@ -730,6 +797,7 @@ const jsonLdSchema = {
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           {categories.map((cat, index) => (
             <button
+              type="button"
               class={`filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
                 index === 0
                   ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 active-category scale-105'
@@ -753,7 +821,7 @@ const jsonLdSchema = {
             <div class="relative aspect-square bg-slate-100 overflow-hidden">
               <Image
                 src={item.image}
-                alt={`${item.name} Grade A — Supplier Sayuran Segar Cipanas`}
+                alt={`${item.name} Grade A — Supplier Sayuran Cipanas`}
                 width={300}
                 height={300}
                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
@@ -772,19 +840,19 @@ const jsonLdSchema = {
                 <h3 class="font-extrabold text-slate-900 text-xs md:text-base line-clamp-1 group-hover:text-emerald-600 transition-colors">
                   {item.name}
                 </h3>
-                <p class="text-[10px] md:text-xs text-slate-500 mt-0.5 font-medium">Grade A Quality</p>
+                <p class="text-[10px] md:text-xs text-slate-500 mt-0.5 font-medium">Kualitas Grade A</p>
               </div>
 
               <button
                 type="button"
                 data-product-name={item.name}
                 class="add-to-form-btn mt-4 w-full py-2.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-[11px] md:text-xs text-center hover:bg-emerald-600 hover:text-white active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow-sm"
-                aria-label={`Tambah ${item.name} ke form pesanan`}
+                aria-label={`Tambahkan ${item.name} ke form order`}
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
-                <span>Tambah Order</span>
+                <span>Tambah ke Order</span>
               </button>
             </div>
           </div>
@@ -806,7 +874,7 @@ const jsonLdSchema = {
       </div>
 
       <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 mt-4 shadow-sm">
-        <p class="text-slate-500 text-xs font-semibold">Produk tidak ditemukan.</p>
+        <p class="text-slate-500 text-xs font-semibold">Produk yang cocok tidak ditemukan.</p>
       </div>
     </div>
   </section>
@@ -819,32 +887,32 @@ const jsonLdSchema = {
 
         <div class="text-center mb-8 relative z-10">
           <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] md:text-xs uppercase tracking-wider mb-2">Form Order Instan</span>
-          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900">Form Pasokan WhatsApp</h2>
-          <p class="text-xs md:text-sm text-slate-500 mt-1">Isi formulir pesanan di bawah untuk langsung terhubung dengan admin kami.</p>
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900">Form Pemesanan Suplai WhatsApp</h2>
+          <p class="text-xs md:text-sm text-slate-500 mt-1">Lengkapi form di bawah untuk langsung terhubung dengan tim admin kami.</p>
         </div>
 
         <form id="wa-order-form" class="space-y-4 md:space-y-6 relative z-10">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="form-nama" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Usaha / Pembeli *</label>
-              <input type="text" id="form-nama" required placeholder="Hotel / Resto / Nama Pembeli" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
+              <label for="form-nama" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Usaha / Pemesan *</label>
+              <input type="text" id="form-nama" required placeholder="Nama Hotel / Restoran / Pemesan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
             </div>
             <div>
-              <label for="form-alamat" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Alamat Kirim *</label>
+              <label for="form-alamat" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Alamat Pengiriman *</label>
               <input type="text" id="form-alamat" required placeholder="Kota / Alamat Tujuan" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="form-tanggal" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tgl Pengiriman *</label>
+              <label for="form-tanggal" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Tanggal Pengiriman *</label>
               <input type="date" id="form-tanggal" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
             </div>
             <div>
-              <label for="form-pembayaran" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Metode Bayar</label>
+              <label for="form-pembayaran" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Metode Pembayaran</label>
               <select id="form-pembayaran" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all">
-                <option value="Cash / Transfer Harian">Cash / Transfer Harian (BCA 1978400999)</option>
-                <option value="Termin Pembayaran 7 Hari (TOP 7)">Termin Pembayaran 7 Hari (B2B)</option>
+                <option value="Tunai / Transfer Harian">Tunai / Transfer Harian (BCA 1978400999)</option>
+                <option value="TOP 7 Hari (B2B)">TOP 7 Hari (B2B)</option>
               </select>
             </div>
           </div>
@@ -866,9 +934,9 @@ const jsonLdSchema = {
             class="w-full py-4 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs md:text-base hover:bg-emerald-700 active:scale-95 transition-all flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/30"
           >
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
-            <span>Kirim Pesanan ke WA (087780937884)</span>
+            <span>Kirim Order via WA (087780937884)</span>
           </button>
         </form>
       </div>
@@ -894,13 +962,13 @@ const jsonLdSchema = {
 
             <div class="flex items-center gap-3.5">
               <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">📞</div>
-              <p><strong>Telepon / WA Resmi:</strong> <a href={`https://wa.me/${companyData.waNumber}`} class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
+              <p><strong>Telepon / WA Resmi:</strong> <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
             </div>
           </div>
 
           <div class="p-5 md:p-6 rounded-2xl bg-gradient-to-r from-emerald-950 to-emerald-900 text-white space-y-3 relative overflow-hidden shadow-lg">
             <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-emerald-700/30 rounded-full blur-2xl"></div>
-            <p class="text-[10px] md:text-xs text-emerald-300 font-extrabold uppercase tracking-widest">Rekening Resmi Transaksi Pembayaran</p>
+            <p class="text-[10px] md:text-xs text-emerald-300 font-extrabold uppercase tracking-widest">Rekening Pembayaran Resmi</p>
             <div class="flex justify-between items-center pt-1 relative z-10">
               <div>
                 <p class="text-xs text-emerald-100 font-medium">{companyData.bank.name} — {companyData.bank.branch}</p>
@@ -917,18 +985,18 @@ const jsonLdSchema = {
         <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
           <div class="mb-4 px-2">
             <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Lokasi Gudang & Kebun</h3>
-            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — Supplier Sayur Mayur Pacet, Cianjur</p>
+            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — Supplier Sayuran Segar di Pacet, Cianjur</p>
           </div>
           <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
-              title="Lokasi CV Green Fresh Cipanas — Supplier Sayur Mayur Pacet, Cianjur"
+              title="Peta Lokasi CV Green Fresh Cipanas — Pacet, Cianjur"
             ></iframe>
           </div>
         </div>
@@ -941,7 +1009,7 @@ const jsonLdSchema = {
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Testimoni Mitra</span>
-        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Kepercayaan dari Hotel, Restoran & Katering</h2>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Dipercaya Hotel, Restoran & Katering</h2>
       </div>
 
       <div class="relative">
@@ -951,7 +1019,7 @@ const jsonLdSchema = {
               <div>
                 <div class="flex text-amber-400 mb-4 gap-1">
                   {Array.from({ length: 5 }).map(() => (
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
                     </svg>
                   ))}
@@ -975,13 +1043,13 @@ const jsonLdSchema = {
         </div>
 
         <div class="flex justify-center gap-3 mt-6">
-          <button id="slider-prev" aria-label="Testimoni Sebelumnya" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <button type="button" id="slider-prev" aria-label="Testimoni Sebelumnya" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
-          <button id="slider-next" aria-label="Testimoni Selanjutnya" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <button type="button" id="slider-next" aria-label="Testimoni Berikutnya" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
           </button>
@@ -991,7 +1059,7 @@ const jsonLdSchema = {
   </section>
 
   <!-- FAQ ACCORDION -->
-  <section id="faq" class="py-12 md:py-24 bg-gradient-to-b from-emerald-50/50 via-teal-50/30 to-white border-t border-slate-200 pb-28 md:pb-24">
+  <section id="faq" class="py-12 md:py-24 bg-gradient-to-b from-emerald-50/50 via-teal-50/30 to-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Bantuan & FAQ</span>
@@ -1018,6 +1086,61 @@ const jsonLdSchema = {
             </div>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- JANGKAUAN PENGIRIMAN UTAMA (SATU BLOK NARASI MENGALIR) + TICKER NAMA KOTA -->
+  <section id="area-layanan" class="py-12 md:py-20 bg-slate-50 border-t border-slate-200 pb-28 md:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="relative bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 p-6 sm:p-8 md:p-10 rounded-3xl border border-emerald-200/80 shadow-lg shadow-emerald-950/5 overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-72 h-72 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-4 max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase">Jangkauan Suplai</span>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/90 border border-emerald-200/80 text-emerald-900 font-bold text-[11px]">Armada Terjadwal • QC Grade A</span>
+          </div>
+
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Jangkauan Pengiriman Utama</h2>
+
+          <p class="text-slate-700 text-xs sm:text-sm md:text-base leading-relaxed">
+            Dari pusat panen dan sortir di <strong>Cipanas &amp; Puncak</strong>, armada kami bergerak rutin melayani koridor (jabodetabek) <strong>Jakarta,Bogor,Depok,Tangerang,Bekasi</strong> dan <strong>Bandung</strong> beserta kawasan penyangga di sekitarnya. Alur distribusi ini dirancang agar sayuran daun, aneka jamur, umbi-umbian, serta bumbu dapur sampai ke dapur hotel, restoran, rumah sakit, supermarket, dan katering komersial dalam kondisi segar dan siap olah.
+          </p>
+
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+            Setiap pengiriman menyesuaikan jadwal operasional mitra usaha dengan standar kualitas yang konsisten, dukungan nota resmi perusahaan, dan opsi termin pembayaran B2B bagi akun yang telah terverifikasi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Running Ticker Wilayah Lainnya (Teks Saja, Bukan Internal Link) -->
+      <div class="pt-2 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm md:text-base font-extrabold text-slate-800 uppercase tracking-wider">
+            Wilayah Jangkauan Lainnya ({cleanLocations.length} Kota & Daerah)
+          </h3>
+          <span class="text-[11px] text-slate-500 font-medium">Arahkan kursor untuk menjeda</span>
+        </div>
+
+        <div class="gf-marquee-box relative w-full overflow-hidden rounded-2xl border border-emerald-200 bg-white py-3 shadow-sm">
+          <div class="gf-marquee-track">
+            <div class="gf-marquee-group">
+              {cleanLocations.map((city) => (
+                <span class="gf-city-pill">
+                  {city}
+                </span>
+              ))}
+            </div>
+            <div class="gf-marquee-group" aria-hidden="true">
+              {cleanLocations.map((city) => (
+                <span class="gf-city-pill">
+                  {city}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1056,7 +1179,7 @@ const jsonLdSchema = {
 
     <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-[10px] font-bold text-slate-600 hover:text-emerald-600 active:scale-95 transition-all">
       <svg class="w-5 h-5 fill-current text-emerald-600" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
       </svg>
       <span>Kontak</span>
     </a>
@@ -1070,10 +1193,53 @@ const jsonLdSchema = {
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    .gf-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: gfCityScroll 90s linear infinite;
+      will-change: transform;
+    }
+
+    .gf-marquee-box:hover .gf-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .gf-marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .gf-city-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      border: 1px solid #d1fae5;
+      background: #f8fafc;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      margin-right: 10px;
+      user-select: none;
+    }
+
+    @keyframes gfCityScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
   </style>
 
   <!-- CLIENT INTERACTIVE SCRIPTS -->
   <script>
+    const ALL_CAT = 'Semua';
     const searchInput = document.getElementById('search-input') as HTMLInputElement;
     const filterBtns = document.querySelectorAll('.filter-btn');
     const productCards = document.querySelectorAll('.product-card');
@@ -1082,7 +1248,7 @@ const jsonLdSchema = {
     const loadMoreContainer = document.getElementById('load-more-container');
     const countInfo = document.getElementById('product-count-info');
 
-    let currentCategory = 'Semua';
+    let currentCategory = ALL_CAT;
     let currentSearch = '';
     let visibleLimit = 8;
 
@@ -1094,7 +1260,7 @@ const jsonLdSchema = {
         const name = el.dataset.name || '';
         const category = el.dataset.category || '';
 
-        const matchesCategory = currentCategory === 'Semua' || category === currentCategory;
+        const matchesCategory = currentCategory === ALL_CAT || category === currentCategory;
         const matchesSearch = name.includes(currentSearch.toLowerCase());
 
         if (matchesCategory && matchesSearch) {
@@ -1109,7 +1275,7 @@ const jsonLdSchema = {
       }
 
       const totalMatching = matchingCards.length;
-      
+
       matchingCards.forEach((el, index) => {
         if (index < visibleLimit) {
           el.classList.remove('hidden');
@@ -1153,7 +1319,7 @@ const jsonLdSchema = {
         btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
         btn.classList.add('bg-emerald-600', 'text-white', 'shadow-lg', 'shadow-emerald-600/30', 'active-category', 'scale-105');
 
-        currentCategory = (btn as HTMLElement).dataset.category || 'Semua';
+        currentCategory = (btn as HTMLElement).dataset.category || ALL_CAT;
         visibleLimit = 8;
         renderProducts();
       });
@@ -1185,15 +1351,15 @@ const jsonLdSchema = {
       const bayar = (document.getElementById('form-pembayaran') as HTMLSelectElement).value;
       const komoditas = (document.getElementById('form-komoditas') as HTMLTextAreaElement).value;
 
-      const message = `Halo CV Green Fresh Cipanas, saya ingin memesan pasokan sayur:\n\n` +
-                      `*Nama Usaha:* ${nama}\n` +
-                      `*Alamat Kirim:* ${alamat}\n` +
-                      `*Tgl Kirim:* ${tgl}\n` +
-                      `*Metode Bayar:* ${bayar}\n\n` +
-                      `*Pesanan (Min. Rp 1.5 Juta):*\n${komoditas}\n\n` +
-                      `Mohon info penawaran harganya. Terima kasih.`;
+      const message = `Halo CV Green Fresh Cipanas, saya ingin memesan suplai sayuran segar:\n\n` +
+                      `*Nama Usaha / Pemesan:* ${nama}\n` +
+                      `*Alamat Pengiriman:* ${alamat}\n` +
+                      `*Tanggal Pengiriman:* ${tgl}\n` +
+                      `*Metode Pembayaran:* ${bayar}\n\n` +
+                      `*Daftar Komoditas (Min. Order Rp 1,5 Jt):*\n${komoditas}\n\n` +
+                      `Mohon informasi penawaran harganya. Terima kasih.`;
 
-      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank');
+      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
 
     const faqTriggers = document.querySelectorAll('.faq-trigger');
@@ -1218,7 +1384,6 @@ const jsonLdSchema = {
       });
     });
 
-    // Script Testimonial Slider (Perhitungan Lebar Kartu Otomatis untuk Snap Satu Blok)
     const slider = document.getElementById('testimonial-slider');
     const prevBtn = document.getElementById('slider-prev');
     const nextBtn = document.getElementById('slider-next');
@@ -1227,11 +1392,9 @@ const jsonLdSchema = {
       const getCardWidth = () => {
         const firstCard = slider.querySelector('.testimonial-card') as HTMLElement;
         if (!firstCard) return 380;
-        // Lebar kartu + gap antar flex item (24px setara dengan gap-6)
         return firstCard.offsetWidth + 24;
       };
 
-      // Navigasi Manual Kanan
       nextBtn.addEventListener('click', () => {
         const scrollStep = getCardWidth();
         if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
@@ -1241,7 +1404,6 @@ const jsonLdSchema = {
         }
       });
 
-      // Navigasi Manual Kiri
       prevBtn.addEventListener('click', () => {
         const scrollStep = getCardWidth();
         if (slider.scrollLeft <= 0) {
@@ -1251,7 +1413,6 @@ const jsonLdSchema = {
         }
       });
 
-      // Auto-Slide per Blok Kartu setiap 4 Detik
       let autoSlideInterval = setInterval(() => {
         const scrollStep = getCardWidth();
         if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
@@ -1261,12 +1422,10 @@ const jsonLdSchema = {
         }
       }, 4000);
 
-      // Pause Auto-Slide saat mouse di atas slider
       slider.addEventListener('mouseenter', () => {
         clearInterval(autoSlideInterval);
       });
 
-      // Lanjutkan Auto-Slide saat mouse keluar
       slider.addEventListener('mouseleave', () => {
         autoSlideInterval = setInterval(() => {
           const scrollStep = getCardWidth();

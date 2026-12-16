@@ -4,8 +4,6 @@ import kotaData from '../../data/gabungan.json';
 
 const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/wilayah/`;
-const enUrl = `${siteUrl}/en/wilayah/`;
-const jaUrl = `${siteUrl}/ja/wilayah/`;
 
 const pageTitle = "Area Layanan Supplier Sayur — CV Green Fresh Cipanas";
 const pageDescription = "Direktori area layanan pasokan sayur mayur segar B2B CV Green Fresh Cipanas di berbagai kota dan wilayah.";
@@ -63,21 +61,14 @@ function getUniqueDescription(id: string, namaLokasi: string) {
   title={pageTitle}
   description={pageDescription}
   canonical={pageUrl}
-  lang="id"
 >
   <Fragment slot="head">
-    <link rel="alternate" hreflang="id" href={pageUrl} />
-    <link rel="alternate" hreflang="ja" href={jaUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={pageUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CV Green Fresh Cipanas" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:locale:alternate" content="en_US" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
     <meta name="robots" content="index, follow" />
   </Fragment>
@@ -148,7 +139,7 @@ function getUniqueDescription(id: string, namaLokasi: string) {
               <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-slate-400">Termin TOP 7 Hari</span>
                 <a
-                  href={`/wilayah/${item.id}/`}
+                  href={`/wilayah/${item.id}`}
                   class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-600 hover:text-emerald-700 group-hover:translate-x-1 transition-all"
                 >
                   <span>Lihat Layanan</span>
@@ -254,3 +245,4 @@ function getUniqueDescription(id: string, namaLokasi: string) {
     renderKota();
   </script>
 </Layout>
+```[cite: 8]

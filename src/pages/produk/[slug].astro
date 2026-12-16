@@ -55,8 +55,6 @@ const imgB2B = '/images/sections/b2b.jpg';
 
 const siteUrl = 'https://greenfresh.co.id';
 const pageUrl = `${siteUrl}${getCommodityUrl(commodity, 'id')}`;
-const enPageUrl = `${siteUrl}${getCommodityUrl(commodity, 'en')}`;
-const jaPageUrl = `${siteUrl}${getCommodityUrl(commodity, 'ja')}`;
 const formattedPhone = `+${companyData.waNumber.replace(/\D/g, '')}`;
 const absoluteHero = `${siteUrl}${commodity.image}`;
 
@@ -217,10 +215,6 @@ const jsonLdSchema = {
   <Fragment slot="head">
     <link rel="canonical" href={pageUrl} />
     <meta name="robots" content="index, follow" />
-    <link rel="alternate" hreflang="id" href={pageUrl} />
-    <link rel="alternate" hreflang="en" href={enPageUrl} />
-    <link rel="alternate" hreflang="ja" href={jaPageUrl} />
-    <link rel="alternate" hreflang="x-default" href={pageUrl} />
     <meta property="og:type" content="product" />
     <meta property="og:title" content={idContent.title} />
     <meta property="og:description" content={idContent.metaDescription} />

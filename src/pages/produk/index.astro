@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { COMMODITIES, getCommodityUrl } from '../../data/produk';
 
-// ================== IMPORT GAMBAR PEMANIS PRODUK ==================
+// ================== IMPORT GAMBAR SAYURAN & KOMODITAS ==================
 import Asparagus_7 from '../../assets/products/Asparagus_7.jpg';
 import Bawang_Bombay_9 from '../../assets/products/Bawang_Bombay_9.jpg';
 import Bawang_Daun_3 from '../../assets/products/Bawang_Daun_3.jpg';
@@ -68,6 +68,8 @@ import Timun_1 from '../../assets/products/Timun_1.jpg';
 import Tomat_10 from '../../assets/products/Tomat_10.jpg';
 import Ubi_Cilembu_4 from '../../assets/products/Ubi_Cilembu_4.jpg';
 import Wortel_10 from '../../assets/products/Wortel_10.jpg';
+
+const SAYURAN_CATEGORY = 'Sayuran Segar';
 
 const showcaseItems = [
   { name: 'Asparagus', src: Asparagus_7 },
@@ -138,7 +140,6 @@ const showcaseItems = [
 
 const INITIAL_COUNT = 12;
 const LOAD_MORE_STEP = 12;
-const EXTRA_CATEGORY = 'Komoditas Segar Lainnya';
 
 const companyData = {
   name: 'CV Green Fresh Cipanas',
@@ -152,19 +153,31 @@ const companyData = {
 const bgFarm = '/images/sections/farm.jpg';
 const siteUrl = 'https://greenfresh.co.id';
 const pageUrl = `${siteUrl}/produk/`;
-const enIndexUrl = `${siteUrl}/en/produk/`;
-const jaIndexUrl = `${siteUrl}/ja/produk/`;
 const formattedPhone = `+${companyData.waNumber.replace(/\D/g, '')}`;
 
 const pageTitle = `Katalog Komoditas & Sayur Mayur Grade A | ${companyData.name}`;
 const pageDescription =
   'Daftar lengkap komoditas hasil pertanian segar Grade A dari Cipanas & Cianjur untuk hotel, restoran, katering, rumah sakit, pabrik, dan ritel modern.';
 
-const mainCategories = Array.from(
-  new Set(COMMODITIES.map((item) => item.translations.id.category).filter(Boolean))
+const isSayuranOrJamur = (cat: string) => {
+  const lower = cat.trim().toLowerCase();
+  return lower.includes('sayur') || lower.includes('jamur');
+};
+
+const sortedCommodities = [...COMMODITIES].sort((a, b) => {
+  const aPriority = isSayuranOrJamur(a.translations.id.category || '') ? 0 : 1;
+  const bPriority = isSayuranOrJamur(b.translations.id.category || '') ? 0 : 1;
+  return aPriority - bPriority;
+});
+
+const rawCategories = Array.from(
+  new Set(sortedCommodities.map((item) => item.translations.id.category).filter(Boolean))
 );
-const allCategories = [...mainCategories, EXTRA_CATEGORY];
-const totalAllItems = COMMODITIES.length + showcaseItems.length;
+
+const priorityCategories = rawCategories.filter(isSayuranOrJamur);
+const otherCategories = rawCategories.filter((cat) => !isSayuranOrJamur(cat));
+const allCategories = [SAYURAN_CATEGORY, ...priorityCategories, ...otherCategories];
+const totalAllItems = showcaseItems.length + sortedCommodities.length;
 
 const jsonLdSchema = {
   '@context': 'https://schema.org',
@@ -191,8 +204,8 @@ const jsonLdSchema = {
       '@type': 'ItemList',
       '@id': `${pageUrl}#itemlist`,
       name: `Daftar Komoditas ${companyData.name}`,
-      numberOfItems: COMMODITIES.length,
-      itemListElement: COMMODITIES.map((commodity, index) => {
+      numberOfItems: sortedCommodities.length,
+      itemListElement: sortedCommodities.map((commodity, index) => {
         const idContent = commodity.translations.id;
         return {
           '@type': 'ListItem',
@@ -216,10 +229,6 @@ const jsonLdSchema = {
   <Fragment slot="head">
     <link rel="canonical" href={pageUrl} />
     <meta name="robots" content="index, follow" />
-    <link rel="alternate" hreflang="id" href={pageUrl} />
-    <link rel="alternate" hreflang="en" href={enIndexUrl} />
-    <link rel="alternate" hreflang="ja" href={jaIndexUrl} />
-    <link rel="alternate" hreflang="x-default" href={pageUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -304,20 +313,72 @@ const jsonLdSchema = {
         </div>
       </div>
 
-      <!-- Grid Komoditas Utama + Pendukung (2 Kolom di Mobile) -->
+      <!-- Grid Sayuran di Paling Atas + Komoditas Lainnya (2 Kolom di Mobile) -->
       <div
         id="commodity-grid"
         data-initial={INITIAL_COUNT}
         data-step={LOAD_MORE_STEP}
         class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"
       >
-        {COMMODITIES.map((commodity) => {
+        {showcaseItems.map((item) => (
+          <article
+            data-category={SAYURAN_CATEGORY}
+            data-priority="0"
+            data-title={item.name.toLowerCase()}
+            class="catalog-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <a
+                href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`Halo CV Green Fresh Cipanas, apakah tersedia ${item.name} Grade A untuk suplai B2B?`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block relative overflow-hidden bg-slate-100 group"
+              >
+                <Image
+                  src={item.src}
+                  alt={`${item.name} segar CV Green Fresh Cipanas`}
+                  class="w-full aspect-[4/3] object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 text-emerald-300 font-extrabold text-[9px] sm:text-[10px] uppercase tracking-wider">
+                  Grade A
+                </span>
+              </a>
+
+              <div class="p-2.5 sm:p-4 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[10px] truncate max-w-full">
+                  {SAYURAN_CATEGORY}
+                </span>
+
+                <h2 class="text-xs sm:text-base font-extrabold text-slate-900 leading-snug line-clamp-2">
+                  {item.name}
+                </h2>
+              </div>
+            </div>
+
+            <div class="p-2.5 sm:px-4 sm:pb-4 pt-0">
+              <a
+                href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`Halo CV Green Fresh Cipanas, saya ingin tanya harga & stok ${item.name} Grade A.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white font-extrabold text-[11px] sm:text-xs text-center transition"
+              >
+                Tanya Stok WA
+              </a>
+            </div>
+          </article>
+        ))}
+
+        {sortedCommodities.map((commodity) => {
           const idContent = commodity.translations.id;
           const url = getCommodityUrl(commodity, 'id');
+          const prio = isSayuranOrJamur(idContent.category || '') ? '0' : '1';
 
           return (
             <article
               data-category={idContent.category}
+              data-priority={prio}
               data-title={idContent.name.toLowerCase()}
               class="catalog-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition overflow-hidden flex flex-col justify-between"
             >
@@ -376,55 +437,6 @@ const jsonLdSchema = {
             </article>
           );
         })}
-
-        {showcaseItems.map((item) => (
-          <article
-            data-category={EXTRA_CATEGORY}
-            data-title={item.name.toLowerCase()}
-            class="catalog-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition overflow-hidden flex flex-col justify-between"
-          >
-            <div>
-              <a
-                href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`Halo CV Green Fresh Cipanas, apakah tersedia ${item.name} Grade A untuk suplai B2B?`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block relative overflow-hidden bg-slate-100 group"
-              >
-                <Image
-                  src={item.src}
-                  alt={`${item.name} segar CV Green Fresh Cipanas`}
-                  class="w-full aspect-[4/3] object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 text-emerald-300 font-extrabold text-[9px] sm:text-[10px] uppercase tracking-wider">
-                  Segar
-                </span>
-              </a>
-
-              <div class="p-2.5 sm:p-4 space-y-1">
-                <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px] truncate max-w-full">
-                  {EXTRA_CATEGORY}
-                </span>
-
-                <h2 class="text-xs sm:text-base font-extrabold text-slate-900 leading-snug line-clamp-2">
-                  {item.name}
-                </h2>
-              </div>
-            </div>
-
-            <div class="p-2.5 sm:px-4 sm:pb-4 pt-0">
-              <a
-                href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`Halo CV Green Fresh Cipanas, saya ingin tanya harga & stok ${item.name} Grade A.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block w-full py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white font-extrabold text-[11px] sm:text-xs text-center transition"
-              >
-                Tanya Stok WA
-              </a>
-            </div>
-          </article>
-        ))}
       </div>
 
       <!-- Tombol Load More -->
@@ -526,10 +538,12 @@ const jsonLdSchema = {
     let currentLimit = initialLimit;
 
     function renderGrid() {
-      const matchingItems = items.filter((item) => {
-        const cat = item.dataset.category || '';
-        return activeCategory === 'ALL' || cat === activeCategory;
-      });
+      const matchingItems = items
+        .filter((item) => {
+          const cat = item.dataset.category || '';
+          return activeCategory === 'ALL' || cat === activeCategory;
+        })
+        .sort((a, b) => Number(a.dataset.priority || 1) - Number(b.dataset.priority || 1));
 
       const matchingSet = new Set(matchingItems);
       let shownCount = 0;

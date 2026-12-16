@@ -584,15 +584,15 @@
         "lokasi": "Kota Harapan Indah"
     },
     {
-        "id": "depok",
+        "id": "kota-depok",
         "lokasi": "Kota Depok"
     },
     {
-        "id": "bekasi",
+        "id": "kabupaten-bekasi",
         "lokasi": "Kota Bekasi"
     },
     {
-        "id": "tangerang",
+        "id": "kota-tangerang",
         "lokasi": "Kota Tangerang"
     },
     {
@@ -1016,8 +1016,8 @@
         "lokasi": "Cinere"
     },
     {
-        "id": "karawang",
-        "lokasi": "karawang"
+        "id": "cimanggis-golf-estate",
+        "lokasi": "Cimanggis Golf Estate"
     },
     {
         "id": "cimanggis",
@@ -1168,24 +1168,52 @@
         "lokasi": "Bojongsari"
     },
     {
-        "id": "semarang",
-        "lokasi": "semarang"
+        "id": "bojong-kulur",
+        "lokasi": "Bojong Kulur"
     },
     {
-        "id": "bali",
-        "lokasi": "Bali"
+        "id": "cirebon",
+        "lokasi": "Cirebon"
+    },
+	  {
+        "id": "garut",
+        "lokasi": "Garut"
+    },
+	  {
+        "id": "subang",
+        "lokasi": "Subang"
+    },
+	  {
+        "id": "cimahi",
+        "lokasi": "Cimahi"
+    },
+	  {
+        "id": "cisarua-puncak",
+        "lokasi": "Cisarua Puncak"
+    },
+	  {
+        "id": "lembang",
+        "lokasi": "Lembang"
+    },
+	  {
+        "id": "tasikmalaya",
+        "lokasi": "Tasikmalaya"
+    },
+	  {
+        "id": "majalengka",
+        "lokasi": "Majalengka"
     },
     {
-        "id": "surabaya",
-        "lokasi": "Surabaya"
+        "id": "bogor-nirwana-residence-bnr",
+        "lokasi": "Bogor Nirwana Residence Bnr"
     },
     {
         "id": "bogor",
         "lokasi": "Bogor"
     },
     {
-        "id": "cirebon",
-        "lokasi": " Cirebon"
+        "id": "-bintaro-jaya",
+        "lokasi": " Bintaro Jaya"
     },
     {
         "id": "bintaro",
@@ -1196,8 +1224,8 @@
         "lokasi": "Bintara"
     },
     {
-        "id": "kuningan",
-        "lokasi": "Kuningan"
+        "id": "bendungan-hilir",
+        "lokasi": "Bendungan Hilir"
     },
     {
         "id": "bekasi-timur",

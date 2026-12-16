@@ -2,8 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { articles as articlesId, type Article } from '../../data/articles';
-import { articles as articlesJa } from '../../data/articles-ja';
-import { articles as articlesEn } from '../../data/articles-en';
 
 // ====================== GET STATIC PATHS ======================
 export function getStaticPaths() {
@@ -19,14 +17,9 @@ const { slug, title, excerpt, category, author, date, readTime, image, content, 
 const siteUrl = 'https://greenfresh.co.id';
 const formattedPhone = '+6287780937884';
 
-// prev / next / related + sinkronisasi slug lintas bahasa
+// prev / next / related
 const currentIndex = articlesId.findIndex((a) => a.slug === slug);
-const jaSlug = (currentIndex >= 0 ? articlesJa[currentIndex]?.slug : undefined) ?? slug;
-const enSlug = (currentIndex >= 0 ? articlesEn[currentIndex]?.slug : undefined) ?? slug;
-
 const pageUrl = `${siteUrl}/blog/${slug}/`;
-const jaUrl = `${siteUrl}/ja/blog/${jaSlug}/`;
-const enUrl = `${siteUrl}/en/blog/${enSlug}/`;
 
 const prevArticle = currentIndex > 0 ? articlesId[currentIndex - 1] : articlesId[articlesId.length - 1];
 const nextArticle = currentIndex < articlesId.length - 1 ? articlesId[currentIndex + 1] : articlesId[0];
@@ -131,10 +124,6 @@ const jsonLd = {
 
 <Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl} lang="id">
   <Fragment slot="head">
-    <link rel="alternate" hreflang="id" href={pageUrl} />
-    <link rel="alternate" hreflang="ja" href={jaUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={pageUrl} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content={author} />
     <meta name="theme-color" content="#064e3b" />
@@ -146,8 +135,6 @@ const jsonLd = {
     <meta property="og:description" content={excerpt} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="article:published_time" content={date} />
     <meta property="article:section" content={category} />
@@ -174,7 +161,7 @@ const jsonLd = {
       <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[10px] md:text-xs text-emerald-200/70 font-semibold mb-6 flex-wrap">
         <a href="/" class="hover:text-emerald-300 transition-colors">Beranda</a>
         <span class="opacity-50">/</span>
-        <a href="/blog/" class="hover:text-emerald-300 transition-colors">Blog</a>
+        <a href="/blog" class="hover:text-emerald-300 transition-colors">Blog</a>
         <span class="opacity-50">/</span>
         <span class="text-emerald-300 line-clamp-1">{title}</span>
       </nav>
@@ -472,7 +459,7 @@ const jsonLd = {
                 <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">Artikel Terkait</h2>
                 <div class="space-y-3">
                   {relatedArticles.map((rel) => (
-                    <a href={`/blog/${rel.slug}/`} class="group flex gap-3 items-start">
+                    <a href={`/blog/${rel.slug}`} class="group flex gap-3 items-start">
                       <div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
                         <Image
                           src={rel.image}
