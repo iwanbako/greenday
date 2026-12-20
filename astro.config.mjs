@@ -9,6 +9,9 @@ import vue from '@astrojs/vue';
 export default defineConfig({
   site: 'https://greenfresh.co.id',
   trailingSlash: 'never',
+  build: {
+    format: 'file', // Menghasilkan supplier-sayur-subang.html, bukan supplier-sayur-subang/index.html
+  },
 
   vite: {
     plugins: [tailwindcss()],
