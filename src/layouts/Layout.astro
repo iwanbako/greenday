@@ -1,10 +1,16 @@
 ---
 import '../styles/global.css';
+import kotaData from '../data/gabungan.json';
 
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+}
+
+interface KotaItem {
+  id?: string;
+  lokasi: string;
 }
 
 const {
@@ -13,6 +19,18 @@ const {
   canonical,
 } = Astro.props;
 
+const toSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const wilayahList = (kotaData as KotaItem[]).map((item) => ({
+  lokasi: item.lokasi.trim(),
+  href: `/supplier-sayur-${toSlug(item.id || item.lokasi)}`,
+}));
+
 const homeHref = '/';
 const orderFormHref = '/#order-form';
 
@@ -20,7 +38,6 @@ const headerLinks = [
   { href: '/#hero', label: 'Beranda' },
   { href: '/produk', label: 'Produk' },
   { href: '/#katalog', label: 'Katalog' },
-  { href: '/wilayah', label: 'Wilayah' },
   { href: '/blog', label: 'Blog' },
 ];
 
@@ -28,7 +45,6 @@ const footerLinks = [
   { href: '/#hero', label: 'Beranda' },
   { href: '/produk', label: 'Produk Komoditas' },
   { href: '/#katalog', label: 'Katalog Sayur' },
-  { href: '/wilayah', label: 'Wilayah' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'Tentang Kami' },
@@ -74,7 +90,7 @@ const footerLinks = [
     >
       <div
         id="header-container"
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-all duration-300 ease-in-out h-20 md:h-24"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-all duration-300 ease-in-out h-20 md:h-24 relative"
       >
         <!-- BRAND / TEKS BRAND -->
         <a href={homeHref} class="flex items-center gap-2 md:gap-3 shrink-0 group">
@@ -97,7 +113,78 @@ const footerLinks = [
 
         <!-- NAV DESKTOP -->
         <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 font-semibold text-emerald-50 text-sm">
-          {headerLinks.map((link) => (
+          {headerLinks.slice(0, 3).map((link) => (
+            <a
+              href={link.href}
+              class="px-3.5 py-2 rounded-full bg-white/0 hover:bg-white/15 border border-transparent hover:border-white/30 text-emerald-50 hover:text-white transition-all duration-200 backdrop-blur-sm whitespace-nowrap"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <!-- MEGA MENU WILAYAH (DESKTOP) -->
+          <div class="relative group" id="wilayah-mega-wrapper">
+            <button
+              id="wilayah-mega-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/0 hover:bg-white/15 border border-transparent hover:border-white/30 text-emerald-50 hover:text-white transition-all duration-200 backdrop-blur-sm whitespace-nowrap cursor-pointer"
+            >
+              <span>Wilayah</span>
+              <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- PANEL MEGA MENU -->
+            <div
+              id="wilayah-mega-panel"
+              class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 ease-out fixed left-1/2 -translate-x-1/2 top-[72px] md:top-[84px] w-[min(92vw,960px)] z-50 pt-3"
+            >
+              <div class="bg-white rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden text-slate-800">
+                <!-- Header Mega Menu + Pencarian -->
+                <div class="px-6 py-4 bg-gradient-to-r from-emerald-900 to-teal-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold tracking-wide uppercase text-emerald-200">Jangkauan Layanan B2B</h3>
+                    <p class="text-xs text-emerald-50/90 mt-0.5">Pilih kota tujuan pengiriman sayuran segar ({wilayahList.length} area)</p>
+                  </div>
+                  <div class="relative w-full sm:w-64">
+                    <input
+                      type="text"
+                      id="mega-search-input"
+                      placeholder="Cari kota / wilayah..."
+                      class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-100/70 text-xs font-medium focus:outline-none focus:bg-white/25 focus:border-emerald-300"
+                    />
+                    <svg class="w-4 h-4 absolute left-3 top-2.5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Grid Kota -->
+                <div class="p-5 max-h-[60vh] overflow-y-auto">
+                  <div id="mega-wilayah-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                    {wilayahList.map((w) => (
+                      <a
+                        href={w.href}
+                        data-wilayah={w.lokasi.toLowerCase()}
+                        class="mega-wilayah-item flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-200 transition-all truncate"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span class="truncate">{w.lokasi}</span>
+                      </a>
+                    ))}
+                  </div>
+                  <p id="mega-empty-state" class="hidden text-center text-xs text-slate-500 py-6 font-medium">
+                    Wilayah tidak ditemukan.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {headerLinks.slice(3).map((link) => (
             <a
               href={link.href}
               class="px-3.5 py-2 rounded-full bg-white/0 hover:bg-white/15 border border-transparent hover:border-white/30 text-emerald-50 hover:text-white transition-all duration-200 backdrop-blur-sm whitespace-nowrap"
@@ -146,7 +233,7 @@ const footerLinks = [
         class="md:hidden hidden border-t border-white/20 drawer-gradient shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto"
       >
         <nav aria-label="Navigasi utama" class="px-3 py-3 flex flex-col text-emerald-50 text-sm font-semibold">
-          {headerLinks.map((link) => (
+          {headerLinks.slice(0, 3).map((link) => (
             <a
               href={link.href}
               class="px-3 py-3 rounded-xl hover:bg-white/15 hover:text-white border border-transparent hover:border-white/20 transition-all"
@@ -154,6 +241,43 @@ const footerLinks = [
               {link.label}
             </a>
           ))}
+
+          <!-- Accordion Wilayah Mobile -->
+          <div class="my-1 rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+            <button
+              id="mobile-wilayah-toggle"
+              type="button"
+              aria-expanded="false"
+              class="w-full px-3 py-3 flex items-center justify-between text-emerald-50 hover:bg-white/10 transition-all"
+            >
+              <span>Wilayah ({wilayahList.length})</span>
+              <svg id="mobile-wilayah-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="mobile-wilayah-list" class="hidden px-2 pb-2 max-h-60 overflow-y-auto">
+              <div class="grid grid-cols-2 gap-1">
+                {wilayahList.map((w) => (
+                  <a
+                    href={w.href}
+                    class="px-2.5 py-2 rounded-lg text-xs font-medium text-emerald-100 hover:bg-white/15 hover:text-white truncate"
+                  >
+                    {w.lokasi}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {headerLinks.slice(3).map((link) => (
+            <a
+              href={link.href}
+              class="px-3 py-3 rounded-xl hover:bg-white/15 hover:text-white border border-transparent hover:border-white/20 transition-all"
+            >
+              {link.label}
+            </a>
+          ))}
+
           <a
             href={orderFormHref}
             class="mt-2 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-emerald-950 text-center font-extrabold hover:from-amber-300 hover:to-yellow-200 active:scale-95 transition-all shadow-lg shadow-amber-500/40 ring-2 ring-white/30"
@@ -284,7 +408,36 @@ const footerLinks = [
         if (window.innerWidth >= 768) setMenuState(false);
       });
 
-      // ---------- 2. Scroll Shrink Header ----------
+      // ---------- 2. Mobile Wilayah Accordion ----------
+      const mobWilayahToggle = document.getElementById('mobile-wilayah-toggle');
+      const mobWilayahList = document.getElementById('mobile-wilayah-list');
+      const mobWilayahIcon = document.getElementById('mobile-wilayah-icon');
+
+      mobWilayahToggle?.addEventListener('click', () => {
+        const isHidden = mobWilayahList?.classList.contains('hidden');
+        mobWilayahList?.classList.toggle('hidden', !isHidden);
+        mobWilayahIcon?.classList.toggle('rotate-180', Boolean(isHidden));
+        mobWilayahToggle.setAttribute('aria-expanded', String(Boolean(isHidden)));
+      });
+
+      // ---------- 3. Filter Pencarian Mega Menu Desktop ----------
+      const megaSearch = document.getElementById('mega-search-input') as HTMLInputElement | null;
+      const megaItems = document.querySelectorAll('.mega-wilayah-item');
+      const megaEmpty = document.getElementById('mega-empty-state');
+
+      megaSearch?.addEventListener('input', (e) => {
+        const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+        let visibleCount = 0;
+        megaItems.forEach((item) => {
+          const el = item as HTMLElement;
+          const match = (el.dataset.wilayah || '').includes(q);
+          el.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        megaEmpty?.classList.toggle('hidden', visibleCount > 0);
+      });
+
+      // ---------- 4. Scroll Shrink Header ----------
       const header = document.getElementById('main-header');
       const container = document.getElementById('header-container');
 

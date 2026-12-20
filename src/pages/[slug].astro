@@ -1,74 +1,73 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import kotaData from '../../data/gabungan.json';
+import kotaData from '../data/gabungan.json';
 
 // Import Seluruh 64 Gambar Produk
-import Asparagus_7 from '../../assets/products/Asparagus_7.jpg';
-import Bawang_Bombay_9 from '../../assets/products/Bawang_Bombay_9.jpg';
-import Bawang_Daun_3 from '../../assets/products/Bawang_Daun_3.jpg';
-import Bawang_Merah_4 from '../../assets/products/Bawang_Merah_4.jpg';
-import Bawang_Putih_10 from '../../assets/products/Bawang_Putih_10.jpg';
-import Bayam_Hijau_6 from '../../assets/products/Bayam_Hijau_6.jpg';
-import Bengkuang_8 from '../../assets/products/Bengkuang_8.jpg';
-import Bit_1 from '../../assets/products/Bit_1.jpg';
-import Brokoli_2 from '../../assets/products/Brokoli_2.jpg';
-import Buncis_2 from '../../assets/products/Buncis_2.jpg';
-import Bunga_Kol_3 from '../../assets/products/Bunga_Kol_3.jpg';
-import Cabai_Hijau_5 from '../../assets/products/Cabai_Hijau_5.jpg';
-import Cabai_Merah_4 from '../../assets/products/Cabai_Merah_4.jpg';
-import Daun_Kelor_10 from '../../assets/products/Daun_Kelor_10.jpg';
-import Daun_Ketumbar_1 from '../../assets/products/Daun_Ketumbar_1.jpg';
-import Daun_Pepaya_5 from '../../assets/products/Daun_Pepaya_5.jpg';
-import Daun_Singkong_5 from '../../assets/products/Daun_Singkong_5.jpg';
-import Jagung_1 from '../../assets/products/Jagung_1.jpg';
-import Jahe_1 from '../../assets/products/Jahe_1.jpg';
-import Jamur_Enoki_3 from '../../assets/products/Jamur_Enoki_3.jpg';
-import Jamur_Enoki_6 from '../../assets/products/Jamur_Enoki_6.jpg';
-import Jamur_Kancing_5 from '../../assets/products/Jamur_Kancing_5.jpg';
-import Jamur_Kancing_6 from '../../assets/products/Jamur_Kancing_6.jpg';
-import Jamur_Kancing_9 from '../../assets/products/Jamur_Kancing_9.jpg';
-import Jamur_Kuping_4 from '../../assets/products/Jamur_Kuping_4.jpg';
-import Jamur_Shiitake_3 from '../../assets/products/Jamur_Shiitake_3.jpg';
-import Jamur_Tiram_7 from '../../assets/products/Jamur_Tiram_7.jpg';
-import Jantung_Pisang_9 from '../../assets/products/Jantung_Pisang_9.jpg';
-import Kacang_Hijau_8 from '../../assets/products/Kacang_Hijau_8.jpg';
-import Kacang_Kapri_2 from '../../assets/products/Kacang_Kapri_2.jpg';
-import Kacang_Panjang_10 from '../../assets/products/Kacang_Panjang_10.jpg';
-import Kacang_Tanah_1 from '../../assets/products/Kacang_Tanah_1.jpg';
-import Kacang_Tanah_2 from '../../assets/products/Kacang_Tanah_2.jpg';
-import Kale_1 from '../../assets/products/Kale_1.jpg';
-import Kangkung_2 from '../../assets/products/Kangkung_2.jpg';
-import Kecombrang_9 from '../../assets/products/Kecombrang_9.jpg';
-import Kemangi_8 from '../../assets/products/Kemangi_8.jpg';
-import Kentang_2 from '../../assets/products/Kentang_2.jpg';
-import Labu_Madu_3 from '../../assets/products/Labu_Madu_3.jpg';
-import Labu_Madu_5 from '../../assets/products/Labu_Madu_5.jpg';
-import Labu_Siam_4 from '../../assets/products/Labu_Siam_4.jpg';
-import Lobak_9 from '../../assets/products/Lobak_9.jpg';
-import Melinjo_1 from '../../assets/products/Melinjo_1.jpg';
-import Okra_1 from '../../assets/products/Okra_1.jpg';
-import Pakcoy_10 from '../../assets/products/Pakcoy_10.jpg';
-import Paprika_2 from '../../assets/products/Paprika_2.jpg';
-import Paprika_6 from '../../assets/products/Paprika_6.jpg';
-import Pare_1 from '../../assets/products/Pare_1.jpg';
-import Pare_7 from '../../assets/products/Pare_7.jpg';
-import Petai_1 from '../../assets/products/Petai_1.jpg';
-import Rebung_6 from '../../assets/products/Rebung_6.jpg';
-import Sawi_Caisim_7 from '../../assets/products/Sawi_Caisim_7.jpg';
-import Sawi_Putih_4 from '../../assets/products/Sawi_Putih_4.jpg';
-import Selada_3 from '../../assets/products/Selada_3.jpg';
-import Seledri_5 from '../../assets/products/Seledri_5.jpg';
-import Serai_10 from '../../assets/products/Serai_10.jpg';
-import Singkong_8 from '../../assets/products/Singkong_8.jpg';
-import Talas_2 from '../../assets/products/Talas_2.jpg';
-import Terung_Belanda_6 from '../../assets/products/Terung_Belanda_6.jpg';
-import Terung_Ungu_1 from '../../assets/products/Terung_Ungu_1.jpg';
-import Timun_1 from '../../assets/products/Timun_1.jpg';
-import Tomat_10 from '../../assets/products/Tomat_10.jpg';
-import Ubi_Cilembu_4 from '../../assets/products/Ubi_Cilembu_4.jpg';
-import Wortel_10 from '../../assets/products/Wortel_10.jpg';
+import Asparagus_7 from '../assets/products/Asparagus_7.jpg';
+import Bawang_Bombay_9 from '../assets/products/Bawang_Bombay_9.jpg';
+import Bawang_Daun_3 from '../assets/products/Bawang_Daun_3.jpg';
+import Bawang_Merah_4 from '../assets/products/Bawang_Merah_4.jpg';
+import Bawang_Putih_10 from '../assets/products/Bawang_Putih_10.jpg';
+import Bengkuang_8 from '../assets/products/Bengkuang_8.jpg';
+import Bit_1 from '../assets/products/Bit_1.jpg';
+import Brokoli_2 from '../assets/products/Brokoli_2.jpg';
+import Buncis_2 from '../assets/products/Buncis_2.jpg';
+import Bunga_Kol_3 from '../assets/products/Bunga_Kol_3.jpg';
+import Cabai_Hijau_5 from '../assets/products/Cabai_Hijau_5.jpg';
+import Cabai_Merah_4 from '../assets/products/Cabai_Merah_4.jpg';
+import Daun_Kelor_10 from '../assets/products/Daun_Kelor_10.jpg';
+import Daun_Ketumbar_1 from '../assets/products/Daun_Ketumbar_1.jpg';
+import Daun_Pepaya_5 from '../assets/products/Daun_Pepaya_5.jpg';
+import Daun_Singkong_5 from '../assets/products/Daun_Singkong_5.jpg';
+import Jagung_1 from '../assets/products/Jagung_1.jpg';
+import Jahe_1 from '../assets/products/Jahe_1.jpg';
+import Jamur_Enoki_3 from '../assets/products/Jamur_Enoki_3.jpg';
+import Jamur_Enoki_6 from '../assets/products/Jamur_Enoki_6.jpg';
+import Jamur_Kancing_5 from '../assets/products/Jamur_Kancing_5.jpg';
+import Jamur_Kancing_6 from '../assets/products/Jamur_Kancing_6.jpg';
+import Jamur_Kancing_9 from '../assets/products/Jamur_Kancing_9.jpg';
+import Jamur_Kuping_4 from '../assets/products/Jamur_Kuping_4.jpg';
+import Jamur_Shiitake_3 from '../assets/products/Jamur_Shiitake_3.jpg';
+import Jamur_Tiram_7 from '../assets/products/Jamur_Tiram_7.jpg';
+import Jantung_Pisang_9 from '../assets/products/Jantung_Pisang_9.jpg';
+import Kacang_Hijau_8 from '../assets/products/Kacang_Hijau_8.jpg';
+import Kacang_Kapri_2 from '../assets/products/Kacang_Kapri_2.jpg';
+import Kacang_Panjang_10 from '../assets/products/Kacang_Panjang_10.jpg';
+import Kacang_Tanah_1 from '../assets/products/Kacang_Tanah_1.jpg';
+import Kacang_Tanah_2 from '../assets/products/Kacang_Tanah_2.jpg';
+import Kale_1 from '../assets/products/Kale_1.jpg';
+import Kangkung_2 from '../assets/products/Kangkung_2.jpg';
+import Kecombrang_9 from '../assets/products/Kecombrang_9.jpg';
+import Kemangi_8 from '../assets/products/Kemangi_8.jpg';
+import Kentang_2 from '../assets/products/Kentang_2.jpg';
+import Labu_Madu_3 from '../assets/products/Labu_Madu_3.jpg';
+import Labu_Madu_5 from '../assets/products/Labu_Madu_5.jpg';
+import Labu_Siam_4 from '../assets/products/Labu_Siam_4.jpg';
+import Lobak_9 from '../assets/products/Lobak_9.jpg';
+import Melinjo_1 from '../assets/products/Melinjo_1.jpg';
+import Okra_1 from '../assets/products/Okra_1.jpg';
+import Pakcoy_10 from '../assets/products/Pakcoy_10.jpg';
+import Paprika_2 from '../assets/products/Paprika_2.jpg';
+import Paprika_6 from '../assets/products/Paprika_6.jpg';
+import Pare_1 from '../assets/products/Pare_1.jpg';
+import Pare_7 from '../assets/products/Pare_7.jpg';
+import Petai_1 from '../assets/products/Petai_1.jpg';
+import Rebung_6 from '../assets/products/Rebung_6.jpg';
+import Sawi_Caisim_7 from '../assets/products/Sawi_Caisim_7.jpg';
+import Sawi_Putih_4 from '../assets/products/Sawi_Putih_4.jpg';
+import Selada_3 from '../assets/products/Selada_3.jpg';
+import Seledri_5 from '../assets/products/Seledri_5.jpg';
+import Serai_10 from '../assets/products/Serai_10.jpg';
+import Singkong_8 from '../assets/products/Singkong_8.jpg';
+import Talas_2 from '../assets/products/Talas_2.jpg';
+import Terung_Belanda_6 from '../assets/products/Terung_Belanda_6.jpg';
+import Terung_Ungu_1 from '../assets/products/Terung_Ungu_1.jpg';
+import Timun_1 from '../assets/products/Timun_1.jpg';
+import Tomat_10 from '../assets/products/Tomat_10.jpg';
+import Ubi_Cilembu_4 from '../assets/products/Ubi_Cilembu_4.jpg';
+import Wortel_10 from '../assets/products/Wortel_10.jpg';
 
 interface KotaItem {
   id: string;
@@ -81,14 +80,53 @@ interface KotaItem {
   catatanLokal?: string;
 }
 
-export async function getStaticPaths() {
-  return (kotaData as KotaItem[]).map((item) => ({
-    params: { id: item.id },
-    props: { item },
-  }));
+interface KotaLinkItem {
+  id: string;
+  lokasi: string;
+  slug: string;
 }
 
-const { item } = Astro.props as { item: KotaItem };
+const formatSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+export async function getStaticPaths() {
+  const toSlug = (value: string): string =>
+    value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const list = kotaData as KotaItem[];
+
+  return list.map((item, idx) => {
+    const slugKota = toSlug(item.id || item.lokasi);
+    const kotaLain: KotaLinkItem[] = [1, 2, 3, 4]
+      .map((step) => list[(idx + step) % list.length])
+      .filter((k): k is KotaItem => Boolean(k) && k.id !== item.id)
+      .map((k) => ({
+        id: k.id,
+        lokasi: k.lokasi.trim(),
+        slug: `supplier-sayur-${toSlug(k.id || k.lokasi)}`,
+      }));
+
+    return {
+      params: { slug: `supplier-sayur-${slugKota}` },
+      props: { item, slugKota, kotaLain },
+    };
+  });
+}
+
+const { item, slugKota, kotaLain } = Astro.props as {
+  item: KotaItem;
+  slugKota: string;
+  kotaLain: KotaLinkItem[];
+};
+const pageSlug = `supplier-sayur-${slugKota || formatSlug(item.id || item.lokasi)}`;
 const namaLokasi = item.lokasi.trim();
 const shouldNoIndex = Boolean(item.noindex);
 const robotsContent = shouldNoIndex
@@ -103,17 +141,12 @@ function getHash(str: string) {
   return Math.abs(hash);
 }
 
-const hash = getHash(item.id);
+const hash = getHash(pageSlug);
 const pick = <T,>(arr: T[], offset = 0): T => arr[(hash + offset) % arr.length];
 
-const currentIndex = (kotaData as KotaItem[]).findIndex((k) => k.id === item.id);
-const kotaLain = [1, 2, 3, 4]
-  .map((step) => (kotaData as KotaItem[])[(currentIndex + step) % kotaData.length])
-  .filter((k): k is KotaItem => Boolean(k) && k.id !== item.id);
-
 // ====================== GENERATOR TITLES ======================
-const tKeyword = ['Supplier Sayuran', 'Distributor Sayuran'];
-const tWilayah = [`${namaLokasi}`, `Segar ${namaLokasi}`];
+const tKeyword = ['Supplier Sayuran', 'Supplier Sayur', 'Distributor Sayuran'];
+const tWilayah = [`${namaLokasi}`];
 const tSuffix = ['| CV Green Fresh Cipanas', '| Grade A'];
 const titles: string[] = [];
 for (let i = 0; i < tKeyword.length; i++) {
@@ -225,7 +258,6 @@ const products: { name: string; category: string; image: ImageMetadata }[] = [
   { name: 'Bawang Daun', category: 'Bumbu & Rempah', image: Bawang_Daun_3 },
   { name: 'Bawang Merah', category: 'Bumbu & Rempah', image: Bawang_Merah_4 },
   { name: 'Bawang Putih', category: 'Bumbu & Rempah', image: Bawang_Putih_10 },
-  { name: 'Bayam Hijau', category: 'Sayuran Hijau', image: Bayam_Hijau_6 },
   { name: 'Bengkuang', category: 'Umbi-Umbian', image: Bengkuang_8 },
   { name: 'Buah Bit', category: 'Umbi-Umbian', image: Bit_1 },
   { name: 'Brokoli', category: 'Sayuran Hijau', image: Brokoli_2 },
@@ -289,7 +321,7 @@ const products: { name: string; category: string; image: ImageMetadata }[] = [
 const categories = ['Semua', ...new Set(products.map((p) => p.category))];
 
 const siteUrl = 'https://greenfresh.co.id';
-const pageUrl = `${siteUrl}/wilayah/${item.id}/`;
+const pageUrl = `${siteUrl}/${pageSlug}`;
 
 const buildProductAlt = (p: { name: string; category: string }) =>
   `${p.name} (${p.category}) — Pasokan Sayur Segar ${namaLokasi} | ${companyData.name}`;
@@ -356,6 +388,7 @@ const faqs = [
 
 <Layout title={selectedTitle} description={selectedDescription} canonical={pageUrl}>
   <Fragment slot="head">
+    <link rel="canonical" href={pageUrl} />
     <meta name="robots" content={robotsContent} />
     <meta name="googlebot" content={robotsContent} />
 
@@ -823,18 +856,15 @@ const faqs = [
         <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Pemasok Sayuran Segar di Wilayah Lainnya</h2>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        {kotaLain.map((k) => {
-          const namaKotaLain = k.lokasi.trim();
-          return (
-            <a href={`/wilayah/${k.id}`} class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm" title={`Supplier Sayuran Segar ${namaKotaLain}`}>
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-emerald-400 text-sm">📍</span>
-                <span class="text-xs sm:text-sm font-bold text-slate-200 group-hover:text-emerald-300 truncate">{namaKotaLain}</span>
-              </div>
-              <span class="text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all text-xs font-bold">→</span>
-            </a>
-          );
-        })}
+        {kotaLain.map((k) => (
+          <a href={`/${k.slug}`} class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm" title={`Supplier Sayuran Segar ${k.lokasi}`}>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-emerald-400 text-sm">📍</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-200 group-hover:text-emerald-300 truncate">{k.lokasi}</span>
+            </div>
+            <span class="text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all text-xs font-bold">→</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

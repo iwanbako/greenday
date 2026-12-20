@@ -8,6 +8,7 @@ import vue from '@astrojs/vue';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://greenfresh.co.id',
+  trailingSlash: 'never',
 
   vite: {
     plugins: [tailwindcss()],
