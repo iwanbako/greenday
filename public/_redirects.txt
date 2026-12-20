@@ -1,5 +1,0 @@
-/wilayah/jakarta-timur/   /supplier-sayur-jakarta-timur    301
-/wilayah/jakarta-barat/   /supplier-sayur-jakarta-barat    301
-/kota/jakarta-timur/      /supplier-sayur-jakarta-timur    301
-/wilayah/pandeglang/      /supplier-sayur-pandeglang       301
-/wilayah/cikarang/        /supplier-sayur-cikarang         301
