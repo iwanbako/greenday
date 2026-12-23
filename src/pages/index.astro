@@ -74,7 +74,7 @@ const companyData = {
   address: "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani, Kec. Pacet, Kab. Cianjur, Jawa Barat",
   phone: "087780937884",
   waNumber: "6287780937884",
-  email: "cs@greenfresh.co.id",
+  email: "tedimuharam799@gmail.com",
   bank: {
     name: "BCA",
     branch: "KCP Cipanas",
@@ -252,10 +252,16 @@ const cleanLocations = Array.from(
   )
 );
 
-const areaServedSchema = cleanLocations.map((name) => ({
-  "@type": "Place",
-  "name": name
-}));
+const coreAreaServed = [
+  { "@type": "City", "name": "Jakarta" },
+  { "@type": "City", "name": "Bogor" },
+  { "@type": "City", "name": "Depok" },
+  { "@type": "City", "name": "Tangerang" },
+  { "@type": "City", "name": "Bekasi" },
+  { "@type": "City", "name": "Bandung" },
+  { "@type": "AdministrativeArea", "name": "Cianjur" },
+  { "@type": "Place", "name": "Cipanas & Puncak" }
+];
 
 // ====================== SEO CONFIG ======================
 const siteUrl = "https://greenfresh.co.id";
@@ -347,55 +353,31 @@ const jsonLdSchema = {
           "closes": "17:00"
         }
       ],
-      "areaServed": areaServedSchema,
+      "areaServed": coreAreaServed,
       "parentOrganization": { "@id": `${siteUrl}/#organization` },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
+        "@id": `${siteUrl}/#catalog`,
         "name": "Katalog Sayuran Segar & Hasil Bumi",
         "numberOfItems": products.length,
-        "itemListElement": products.map((p) => ({
+        "itemListElement": products.map((p, index) => ({
           "@type": "Offer",
-          "url": pageUrl,
+          "position": index + 1,
+          "url": `${pageUrl}#katalog`,
           "priceCurrency": "IDR",
-          "price": "0",
-          "priceValidUntil": "2030-12-31",
-          "validFrom": "2025-01-01",
           "availability": "https://schema.org/InStock",
           "itemCondition": "https://schema.org/NewCondition",
           "seller": { "@id": `${siteUrl}/#organization` },
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "unitText": "Kg"
+          },
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "IDR",
             "valueAddedTaxIncluded": false,
-            "description": "Harga grosir B2B — hubungi admin untuk penawaran terbaru"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0",
-              "currency": "IDR"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "ID",
-              "addressRegion": "Jawa Barat"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              }
-            }
+            "description": "Harga grosir B2B (RFQ) — minimal order Rp 1.500.000"
           },
           "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
@@ -404,93 +386,15 @@ const jsonLdSchema = {
             "merchantReturnDays": 1,
             "returnMethod": "https://schema.org/ReturnByMail",
             "returnFees": "https://schema.org/FreeReturn",
-            "description": "Garansi retur 100% untuk produk tidak segar; klaim diterima maksimal 24 jam setelah pengiriman."
+            "description": "Garansi retur 100% untuk produk tidak segar; klaim maksimal 24 jam setelah pengiriman."
           },
           "itemOffered": {
             "@type": "Product",
             "name": p.name,
             "category": p.category,
             "brand": { "@type": "Brand", "name": companyData.name },
-            "image": `${siteUrl}/og-image.jpg`,
             "description": buildProductDescription(p),
-            "sku": `GF-${p.name.toLowerCase().replace(/\s+/g, "-")}`,
-            "mpn": `GF-${p.category.replace(/\s+/g, "").toUpperCase()}`,
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.9",
-              "reviewCount": "128",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
-            "review": {
-              "@type": "Review",
-              "author": {
-                "@type": "Organization",
-                "name": "Manajemen Hotel & Restoran"
-              },
-              "datePublished": "2025-01-15",
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5",
-                "worstRating": "1"
-              },
-              "reviewBody": `Kualitas ${p.name} dari CV Green Fresh selalu segar dan dikirim tepat waktu untuk operasional harian.`
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": pageUrl,
-              "priceCurrency": "IDR",
-              "price": "0",
-              "priceValidUntil": "2030-12-31",
-              "validFrom": "2025-01-01",
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition",
-              "seller": { "@id": `${siteUrl}/#organization` },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "priceCurrency": "IDR",
-                "valueAddedTaxIncluded": false,
-                "description": "Harga grosir B2B — hubungi admin untuk penawaran terbaru"
-              },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": "0",
-                  "currency": "IDR"
-                },
-                "shippingDestination": {
-                  "@type": "DefinedRegion",
-                  "addressCountry": "ID",
-                  "addressRegion": "Jawa Barat"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 1,
-                    "unitCode": "DAY"
-                  },
-                  "transitTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 1,
-                    "unitCode": "DAY"
-                  }
-                }
-              },
-              "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "ID",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                "merchantReturnDays": 1,
-                "returnMethod": "https://schema.org/ReturnByMail",
-                "returnFees": "https://schema.org/FreeReturn",
-                "description": "Garansi retur 100% untuk produk tidak segar; klaim diterima maksimal 24 jam setelah pengiriman."
-              }
-            }
+            "sku": `GF-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
           }
         }))
       }
@@ -537,7 +441,7 @@ const jsonLdSchema = {
       "name": "Suplai Sayuran Segar B2B",
       "serviceType": "Supplier Sayuran Segar B2B & Distributor Hasil Bumi",
       "provider": { "@id": `${siteUrl}/#store` },
-      "areaServed": areaServedSchema,
+      "areaServed": coreAreaServed,
       "audience": {
         "@type": "BusinessAudience",
         "audienceType": "Hotel, Restoran, Rumah Sakit, Supermarket, Katering Industri"

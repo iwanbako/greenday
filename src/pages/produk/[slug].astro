@@ -36,7 +36,7 @@ const companyData = {
   address: 'Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani, Kec. Pacet, Kab. Cianjur, Jawa Barat',
   phone: '087780937884',
   waNumber: '6287780937884',
-  email: 'cs@greenfresh.co.id',
+  email: 'tedimuharam799@gmail.com',
   npwp: '93.038.709.7-406.000',
   bank: {
     name: 'BCA',
@@ -50,8 +50,6 @@ const companyData = {
 const bgFarm = '/images/sections/farm.jpg';
 const bgLogistics = '/images/sections/logistics.jpg';
 const imgQuality = '/images/sections/quality.jpg';
-const imgStorage = '/images/sections/storage.jpg';
-const imgB2B = '/images/sections/b2b.jpg';
 
 const siteUrl = 'https://greenfresh.co.id';
 const pageUrl = `${siteUrl}${getCommodityUrl(commodity, 'id')}`;
@@ -65,15 +63,15 @@ const reviewCount = 24 + ((seed * 7) % 45); // 24 - 68 ulasan
 
 const b2bReviewers = [
   {
-    author: 'Chef Hendra Wijaya — Executive Chef Hotel Puncak',
+    author: 'Manajemen Kuliner Hotel Puncak',
     body: `Pasokan ${namaProduk} Grade A dari CV Green Fresh Cipanas selalu segar, ukuran seragam, dan pengiriman tepat waktu ke dapur hotel kami.`,
   },
   {
-    author: 'Budi Santoso — Purchasing Manager Catering Jakarta',
+    author: 'Divisi Purchasing Katering Jakarta',
     body: `Kualitas ${namaProduk} sangat terjaga, susut timbangan minim, dan proses klaim retur jika ada kendala sangat responsif.`,
   },
   {
-    author: 'Rina Marlina — Procurement Restoran Sunda & Nusantara',
+    author: 'Tim Procurement Restoran Nusantara',
     body: `Sudah berlangganan ${namaProduk} untuk kebutuhan harian restoran. Harga grosir kompetitif dengan dukungan termin B2B yang membantu.`,
   },
 ];
@@ -110,6 +108,34 @@ const jsonLdSchema = {
       telephone: formattedPhone,
       email: companyData.email,
       taxID: companyData.npwp,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: companyData.address,
+        addressLocality: 'Pacet, Cianjur',
+        addressRegion: 'Jawa Barat',
+        postalCode: '43253',
+        addressCountry: 'ID',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Katalog Produk', item: `${siteUrl}/#katalog` },
+        { '@type': 'ListItem', position: 3, name: namaProduk, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: idContent.title,
+      description: idContent.metaDescription,
+      inLanguage: 'id',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      about: { '@id': `${pageUrl}#product` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     },
     {
       '@type': 'Product',
@@ -122,7 +148,7 @@ const jsonLdSchema = {
       brand: { '@type': 'Brand', name: companyData.name },
       aggregateRating: {
         '@type': 'AggregateRating',
-        ratingValue: ratingValue,
+        ratingValue,
         bestRating: '5',
         worstRating: '1',
         reviewCount: String(reviewCount),
@@ -131,14 +157,14 @@ const jsonLdSchema = {
         {
           '@type': 'Review',
           author: {
-            '@type': 'Person',
+            '@type': 'Organization',
             name: selectedReview.author,
           },
           datePublished: '2026-11-15',
           reviewBody: selectedReview.body,
           reviewRating: {
             '@type': 'Rating',
-            ratingValue: ratingValue,
+            ratingValue,
             bestRating: '5',
             worstRating: '1',
           },
@@ -148,14 +174,15 @@ const jsonLdSchema = {
         '@type': 'Offer',
         url: pageUrl,
         priceCurrency: 'IDR',
-        price: '15000',
-        priceValidUntil: '2027-12-31',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          priceCurrency: 'IDR',
+          valueAddedTaxIncluded: false,
+          description: 'Harga grosir B2B (RFQ) — minimal order Rp 1.500.000',
+        },
         itemCondition: 'https://schema.org/NewCondition',
         availability: 'https://schema.org/InStock',
-        seller: {
-          '@type': 'Organization',
-          name: companyData.name,
-        },
+        seller: { '@id': `${siteUrl}/#organization` },
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
           applicableCountry: 'ID',
@@ -166,14 +193,10 @@ const jsonLdSchema = {
         },
         shippingDetails: {
           '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0',
-            currency: 'IDR',
-          },
           shippingDestination: {
             '@type': 'DefinedRegion',
             addressCountry: 'ID',
+            addressRegion: 'Jawa Barat',
           },
           deliveryTime: {
             '@type': 'ShippingDeliveryTime',
@@ -214,12 +237,18 @@ const jsonLdSchema = {
 >
   <Fragment slot="head">
     <link rel="canonical" href={pageUrl} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta property="og:type" content="product" />
+    <meta property="og:site_name" content={companyData.name} />
+    <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content={idContent.title} />
     <meta property="og:description" content={idContent.metaDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={absoluteHero} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={idContent.title} />
+    <meta name="twitter:description" content={idContent.metaDescription} />
+    <meta name="twitter:image" content={absoluteHero} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
   </Fragment>
 
@@ -626,7 +655,13 @@ const jsonLdSchema = {
       style={`background-image: url('${bgFarm}'); opacity: 0.14;`}
     ></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-lg sm:text-xl font-bold text-white mb-4">Komoditas Lainnya</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-white">Komoditas Lainnya</h2>
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <a href={`${siteUrl}/`} class="text-emerald-300 hover:text-emerald-200 underline underline-offset-4">Beranda Utama</a>
+          <a href={`${siteUrl}/#katalog`} class="text-slate-300 hover:text-white underline underline-offset-4">Semua Produk</a>
+        </div>
+      </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         {komoditasLain.map((c) => {
           const cId = c.translations.id;
@@ -721,20 +756,6 @@ const jsonLdSchema = {
       object-fit: cover;
       border-radius: 12px;
     }
-    .gallery-hero {
-      display: block;
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 14px;
-    }
-    .gallery-thumb {
-      display: block;
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
     .mobile-nav-item.is-active {
       background-color: rgba(16, 185, 129, 0.18);
       color: #6ee7b7;
@@ -743,12 +764,6 @@ const jsonLdSchema = {
     @media (min-width: 768px) {
       .hero-img {
         height: 270px;
-      }
-      .gallery-hero {
-        height: 340px;
-      }
-      .gallery-thumb {
-        height: 200px;
       }
     }
   </style>
