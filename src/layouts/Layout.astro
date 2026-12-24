@@ -5,7 +5,6 @@ import kotaData from '../data/gabungan.json';
 interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
   noindex?: boolean;
 }
 
@@ -17,7 +16,6 @@ interface KotaItem {
 const {
   title = 'CV Green Fresh Cipanas',
   description = 'Penyedia produk pertanian, sayuran, buah, beras Cianjur, dan bahan pangan segar berkualitas tinggi dari petani lokal Cipanas & Puncak.',
-  canonical,
   noindex = false,
 } = Astro.props;
 
@@ -71,7 +69,6 @@ const footerLinks = [
     <meta name="description" content={description} />
 
     {noindex && <meta name="robots" content="noindex, follow" />}
-    {!noindex && canonical && <link rel="canonical" href={canonical} />}
 
     <slot name="head" />
     <slot name="head-meta" />
@@ -500,4 +497,3 @@ const footerLinks = [
     animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 </style>
-```[cite: 2]
