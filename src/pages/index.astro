@@ -270,8 +270,6 @@ const formattedPhone = `+${companyData.waNumber.replace(/\D/g, "")}`;
 
 const pageTitle = "CV Green Fresh Cipanas | Supplier Sayuran (Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung)";
 const pageDescription = "Supplier sayuran segar Grade A dari Cipanas untuk hotel, restoran, RS & katering di Jakarta, Bogor, Depok, Tangerang, Bekasi & Bandung. Min. order Rp1,5 jt, TOP 7 hari.";
-const buildProductDescription = (p: { name: string; category: string }) =>
-  `${p.name} Grade A kategori ${p.category} dari CV Green Fresh Cipanas, supplier sayuran segar dan distributor hasil bumi. Dipanen langsung dari kebun dataran tinggi Cipanas–Puncak dengan QC ketat untuk hotel, restoran, rumah sakit, supermarket, dan katering industri.`;
 
 const jsonLdSchema = {
   "@context": "https://schema.org",
@@ -353,50 +351,7 @@ const jsonLdSchema = {
         }
       ],
       "areaServed": coreAreaServed,
-      "parentOrganization": { "@id": `${siteUrl}/#organization` },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "@id": `${siteUrl}/#catalog`,
-        "name": "Katalog Sayuran Segar & Hasil Bumi",
-        "numberOfItems": products.length,
-        "itemListElement": products.map((p, index) => ({
-          "@type": "Offer",
-          "position": index + 1,
-          "url": `${pageUrl}#katalog`,
-          "priceCurrency": "IDR",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "seller": { "@id": `${siteUrl}/#organization` },
-          "eligibleQuantity": {
-            "@type": "QuantitativeValue",
-            "minValue": 1,
-            "unitText": "Kg"
-          },
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "priceCurrency": "IDR",
-            "valueAddedTaxIncluded": false,
-            "description": "Harga grosir B2B (RFQ) — minimal order Rp 1.500.000"
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "ID",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 1,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn",
-            "description": "Garansi retur 100% untuk produk tidak segar; klaim maksimal 24 jam setelah pengiriman."
-          },
-          "itemOffered": {
-            "@type": "Product",
-            "name": p.name,
-            "category": p.category,
-            "brand": { "@type": "Brand", "name": companyData.name },
-            "description": buildProductDescription(p),
-            "sku": `GF-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
-          }
-        }))
-      }
+      "parentOrganization": { "@id": `${siteUrl}/#organization` }
     },
     {
       "@type": "WebPage",
