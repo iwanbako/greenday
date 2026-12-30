@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://greenfresh.co.id/sitemap-index.xml
+Sitemap: https://www.greenfresh.co.id/sitemap-index.xml
