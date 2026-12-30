@@ -7,7 +7,7 @@ import vue from '@astrojs/vue';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://greenfresh.co.id',
+  site: 'https://wwww.greenfresh.co.id',
   trailingSlash: 'never',
   build: {
     format: 'file', // Menghasilkan supplier-sayur-subang.html, bukan supplier-sayur-subang/index.html
