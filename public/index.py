@@ -3,7 +3,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 # --- KONFIGURASI GREENFRESH.CO.ID ---
-DOMAIN = "greenfresh.co.id"
+DOMAIN = "www.greenfresh.co.id"
 INDEXNOW_KEY = "b20c41ca4a364c3080c08ae987cb0e9b"
 
 SITEMAP_URL = f"https://{DOMAIN}/sitemap-0.xml"  # Sesuaikan jika path sitemap Astro Anda berbeda (misal: /sitemap.xml)
