@@ -134,87 +134,7 @@ const jsonLdSchema = {
       description: idContent.metaDescription,
       inLanguage: 'id',
       isPartOf: { '@id': `${siteUrl}/#website` },
-      about: { '@id': `${pageUrl}#product` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-    },
-    {
-      '@type': 'Product',
-      '@id': `${pageUrl}#product`,
-      name: idContent.title,
-      description: idContent.metaDescription,
-      image: [absoluteHero, ...commodity.gallery.map((g) => `${siteUrl}${g}`)],
-      sku: `GFC-${commodity.id.toUpperCase()}`,
-      category: idContent.category,
-      brand: { '@type': 'Brand', name: companyData.name },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue,
-        bestRating: '5',
-        worstRating: '1',
-        reviewCount: String(reviewCount),
-      },
-      review: [
-        {
-          '@type': 'Review',
-          author: {
-            '@type': 'Organization',
-            name: selectedReview.author,
-          },
-          datePublished: '2026-11-15',
-          reviewBody: selectedReview.body,
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue,
-            bestRating: '5',
-            worstRating: '1',
-          },
-        },
-      ],
-      offers: {
-        '@type': 'Offer',
-        url: pageUrl,
-        priceCurrency: 'IDR',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          priceCurrency: 'IDR',
-          valueAddedTaxIncluded: false,
-          description: 'Harga grosir B2B (RFQ) — minimal order Rp 1.500.000',
-        },
-        itemCondition: 'https://schema.org/NewCondition',
-        availability: 'https://schema.org/InStock',
-        seller: { '@id': `${siteUrl}/#organization` },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'ID',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 1,
-          returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/FreeReturn',
-        },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'ID',
-            addressRegion: 'Jawa Barat',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 1,
-              unitCode: 'DAY',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 1,
-              unitCode: 'DAY',
-            },
-          },
-        },
-      },
     },
     {
       '@type': 'FAQPage',
@@ -502,7 +422,7 @@ const jsonLdSchema = {
     </div>
   </section>
 
-  <!-- ================= ULASAN MITRA B2B (MENDUKUNG SCHEMA REVIEW) ================= -->
+  <!-- ================= ULASAN MITRA B2B ================= -->
   <section id="ulasan-mitra" class="py-10 bg-slate-50 border-b border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
